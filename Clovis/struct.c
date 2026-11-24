@@ -1,25 +1,25 @@
-struct LinkVictim {
-    int type;
-    int gender;
-    int age;
-    int gravity;
-    struct LinkVictim* nextvictim;
+struct Victim {
+    uint8_t user_type;
+    uint8_t gender;
+    uint8_t age;
+    uint8_t severity;
+    struct Victim* next;
 };
-typedef struct LinkVictim LinkVictim;
+typedef struct Victim Victim;
 
-struct LinkVehicle {
-    int vehicle_id;
-    int purpose;
-    struct LinkVehicle* nextvehicle;
-    LinkVictim* victim;
+struct Vehicle {
+    int32_t vehicle_id;
+    int8_t purpose;
+    struct Vehicle* next;
+    Victim* victims;
 };
-typedef struct LinkVehicle LinkVehicle;
+typedef struct Vehicle Vehicle;
 
-struct TreeAVL {
+struct AVLNode {
     uint64_t key;
-    LinkVehicle* vehicle;
-    int balance;
-    struct TreeAVL* nleft;
-    struct TreeAVL* nright;
+    Vehicle* vehicles;
+    int height;
+    struct TreeAVL* left;
+    struct TreeAVL* right;
 };
 typedef struct TreeAVL TreeAVL;
