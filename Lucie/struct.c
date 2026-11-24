@@ -1,7 +1,7 @@
 typedef struct year_stats {
-  int crash;                  // nombre d'accident
-  int safe;                   // nombre d'indemne
-  int slightlyinjured;        // nombre de blessé léger
-  int seriouslyinjured;       // nombre de blessé grave
+  uint32_t crash;                  // nombre d'accident
+  uint32_t safe;                   // nombre d'indemne
+  uint32_t slightlyinjured;        // nombre de blessé léger
+  uint32_t seriouslyinjured;       // nombre de blessé grave
 } year_stats;
 
