@@ -22,4 +22,4 @@ struct AVLNode {
     struct TreeAVL* left;
     struct TreeAVL* right;
 };
-typedef struct TreeAVL TreeAVL;
+typedef struct AVLNode AVLNode;
