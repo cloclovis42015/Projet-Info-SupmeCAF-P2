@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdint.h>
-#include "struct.c"
+#include "struct.h"
 
 AVLNode* recherche(AVLNode* Tree, uint64_t key) {
   if (Tree == NULL) {
@@ -10,7 +10,7 @@ AVLNode* recherche(AVLNode* Tree, uint64_t key) {
     return Tree;
   }
   if (key < Tree->key) {
-    return recherche(Tree->nleft,key);
+    return recherche(Tree->left,key);
   }
-  return recherche(Tree->nright,key);
+  return recherche(Tree->right,key);
 }
