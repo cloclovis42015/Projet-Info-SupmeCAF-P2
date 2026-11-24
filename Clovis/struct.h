@@ -1,3 +1,8 @@
+#ifndef STRUCT_H
+#define STRUCT_H
+
+#include <stdint.h>
+
 struct Victim {
     uint8_t user_type;
     uint8_t gender;
@@ -19,7 +24,9 @@ struct AVLNode {
     uint64_t key;
     Vehicle* vehicles;
     int height;
-    struct TreeAVL* left;
-    struct TreeAVL* right;
+    struct AVLNode* left;
+    struct AVLNode* right;
 };
 typedef struct AVLNode AVLNode;
+
+#endif
