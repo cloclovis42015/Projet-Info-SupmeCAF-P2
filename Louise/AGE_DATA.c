@@ -63,6 +63,8 @@ void show(Age* a){     // affichage de la liste A RECTIFIER pour afficher sous f
       printf("\nnb de conducteurs:%d \nnb de passagers:%d \nnb de pietons:%d", a->user_type[0],a->user_type[1],a->user_type[2]);  //affichage des user type
       printf("\nnb d'hommes:%d \nnb de femmes:%d \nnb de non renseignés:%d", a->gender[0],a->gender[1],a->gender[]); //affichage des gender
       a=a->next;
+
+      // APPELLER FONCTION GRAPH TQ GRAPH(Age* list, int case)  avec case==answer
   }
   // if(answer== ...)
 }
