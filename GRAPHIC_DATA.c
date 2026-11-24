@@ -1,4 +1,31 @@
-#include <graphics.h>
+#include <graphics.h>    // A INSTALLER SUR PC
+
+//xmin: 0 en a droite, xmax 1920 à gauche et ymin 0 en haut et 1080 en bas
+
+
+//fonction creer axe entre 20 et 1060
+//fonction creer barre de 10 séparéées de 5
+
+
+
+
+
+
+int makeAbs(Age* list,int case){ // doit appeler fonction creer barre
+
+   if(case==0) // cas "tout" donc faire un cas que gender et un cas que user_type
+   while(list!=NULL){
+      float a=list->age*1.0;
+      a=(a*100)/120;  // pourcentage de l'age pour le placer dans le tableau
+      
+
+
+
+
+
+
+
+
 
 int main() {
    int gd = DETECT, gm;
