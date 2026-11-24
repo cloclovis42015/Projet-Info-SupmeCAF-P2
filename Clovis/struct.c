@@ -7,17 +7,18 @@ struct LinkVictim {
 };
 typedef struct LinkVictim LinkVictim;
 
-struct LinkVehicule {
-    int vehicule_id;
+struct LinkVehicle {
+    int vehicle_id;
     int purpose;
-    struct LinkVehicule* nextvehivule;
-    LinkVictime* victim;
+    struct LinkVehicle* nextvehicle;
+    LinkVictim* victim;
 };
-typedef struct LinkVehicule LinkVehicule;
+typedef struct LinkVehicle LinkVehicle;
 
 struct TreeAVL {
-    int key;
-    LinkVehicule* vehicule;
+    uint64_t key;
+    LinkVehicle* vehicle;
+    int balance;
     struct TreeAVL* nleft;
     struct TreeAVL* nright;
 };
