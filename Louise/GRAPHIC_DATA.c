@@ -16,7 +16,7 @@ int makeAbs(Age* list,int case){ // doit appeler fonction creer barre
    if(case==0) // cas "tout" donc faire un cas que gender et un cas que user_type
    while(list!=NULL){
       float a=list->age*1.0;
-      a=(a*100)/120;  // pourcentage de l'age pour le placer dans le tableau
+      a=(a*100)/120;  // pourcentage de l'age pour le placer dans le tableau  arrondir au dessus
       
 
 
