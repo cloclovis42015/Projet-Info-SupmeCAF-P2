@@ -60,7 +60,7 @@ int makeAbs(Age* list,int case,int nb_vic_max){ // doit appeler fonction creer b
             makeBar(a,ut[0],ut[1],ut[2]);
 
 
-            a=a+980;                  //graph de gender
+            a=a+960;                  //graph de gender
             g[0]=(g[0]*1900)/nb_vic_max; //conversion du nm de victime conducteur en "pixel"       valeurs y de l'age
             g[0]=(int(g[0]);
             g[1]=(g[0]*1900)/nb_vic_max+g[0];  //idem pour les passagers
@@ -98,7 +98,8 @@ int makeAbs(Age* list,int case,int nb_vic_max){ // doit appeler fonction creer b
             while(list!=NULL){
                   float a=list->age*1.0;
                   float* g=list->gender;
-                  a=a+980;                  //graph de gender
+                  a=(a*920)/121+20;
+                  a=a+960;                  //graph de gender
                   g[0]=(g[0]*1900)/nb_vic_max; //conversion du nm de victime conducteur en "pixel"       valeurs y de l'age
                   g[0]=(int(g[0]);
                   g[1]=(g[0]*1900)/nb_vic_max+g[0];  //idem pour les passagers
@@ -117,11 +118,19 @@ int makeAbs(Age* list,int case,int nb_vic_max){ // doit appeler fonction creer b
                   float a=list->age*1.0;
                   float* ut=list->user_type;
                   float* g=list->gender;
+                  a=(a*920)/121+20;
+                  g[0]=(g[0]*1900)/nb_vic_max; //conversion du nm de victime conducteur en "pixel"       valeurs y de l'age
+                  g[0]=(int(g[0]);
                   // il faut une fonction spéciale pour le mélange de tableaux sinon il y a un bordel avec les 3 couleurs. on peut limite le mettre dans cette fonction.
                   // il faudra 9 cas mélanges: HC,FC,AC,  HPa,FPa,APa, HPi,FPi,APi
+                  
 
 
 
+
+                   setfillstyle(SOLID_FILL, CYAN);  //conducteurs et hommes en bleu
+                   bar(age+5,1900-val[0],age+10,1900);
+                  
 
 
 int main() {
