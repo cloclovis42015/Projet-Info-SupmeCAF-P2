@@ -1,4 +1,4 @@
-#include <stddh.h>
+#include <stddef.h>
 #include "struct.h"
 
 int height(AVLNode* node) {
