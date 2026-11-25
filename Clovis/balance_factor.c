@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include <stddef.h>
 #include "struct.h"
 
 int balance_factor(AVLNode* node) {
