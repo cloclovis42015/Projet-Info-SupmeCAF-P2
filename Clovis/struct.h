@@ -13,7 +13,7 @@ struct Victim {
 typedef struct Victim Victim;
 
 struct Vehicle {
-    int32_t vehicle_id;
+    uint32_t vehicle_id;
     int8_t purpose;
     struct Vehicle* next;
     Victim* victims;
