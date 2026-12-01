@@ -1,8 +1,11 @@
 #include "struct.h"
 #include <stdio.h>
 
+/*Cette fonction affiche toutes les informations d'une victime
+Elle prend en paramètre l'adresse d'une victime et le numéro de la victime dans l'ordre d'énonciation*/
+
 void print_victim(Victim* victim, int num) {
-    if (victim == NULL) {
+    if (victim == NULL) { //Robustesse
         return;
     }
     printf("Victime Numéro %d :\n",num);
@@ -16,11 +19,11 @@ void print_victim(Victim* victim, int num) {
     else if (victim->user_type == 3) {
         printf("Type : Piéton\n");
     }
-    else {
+    else { //On gère le cas autre
         printf("Type : Inconnu\n");
     }
 
-    if (victim->gender == 0) {
+    if (victim->gender == 0) { //On gère le cas autre
         printf("Genre : Inconnu\n");
     }
     else if (victim->gender == 1) {
@@ -30,7 +33,7 @@ void print_victim(Victim* victim, int num) {
         printf("Genre : Féminin\n");
     }
 
-    if (victim->age == 255) {
+    if (victim->age == 255) { //On gère le cas ou l'âge est erroné
         printf("Age : Inconnu\n");
     }
     else {
@@ -49,14 +52,17 @@ void print_victim(Victim* victim, int num) {
     else {
         printf("Sévérité : Blessé Léger\n");
     }
-    printf("\n");
 }
 
+/*Cette fonction affiche toutes les informations d'un véhicule et des victimes qui le lui sont associées
+Cette fonction prend en paramètre l'adresse d'un véhicule*/
+
 void print_vehicle(Vehicle* vehicle) {
-    if (vehicle == NULL) {
+    if (vehicle == NULL) { //Robustesse
         return;
     }
-    printf("Vehicule numero %u :\n",vehicle->vehicle_id);
+    printf("\n");
+    printf("Véhicule Numéro %u :\n",vehicle->vehicle_id);
 
     if (vehicle->purpose == -1 || vehicle->purpose == 0) {
         printf("Nature Du Trajet : Non Renseigné\n");
@@ -79,30 +85,36 @@ void print_vehicle(Vehicle* vehicle) {
     else {
         printf("Nature Du Trajet : Autres\n");
     }
+    printf("->\n");
 
     int num = 1;
     Victim* current = vehicle->victims;
-    while (current != NULL) {
+    while (current != NULL) { //On parcourt la liste des victimes en les affichant une par une avec un compteur pour plus de lisibilité
         print_victim(current,num);
+        printf("\n");
         num++;
         current = current->next;
     }
 }
 
+/*Cette fonction affiche toutes les informations liées à un accident y compris véhicules et victimes
+Cette fonction prend en paramètre l'adresse d'un accident (noeud d'AVL) et s'arrête si l'accident est inexistant*/
+
 void print_accident(AVLNode* accident) {
-    if (accident == NULL) {
+    if (accident == NULL) { //Robustesse si l'accident n'existe pas (ce qui ne devrait pas arriver car déjà vérifier dans le main)
         printf("Aucun accident ne correspond à votre recherche\n");
         return;
     }
 
-    uint64_t year = accident->key / 100000000;
-    uint64_t id = accident->key % 100000000;
+    printf("\n");
+    uint64_t year = accident->key / 100000000; //On extrait l'année de la clé
+    uint64_t id = accident->key % 100000000; //On extrait l'accident_id de la clé
     printf("Accident de %llu numéro %08llu :\n",(unsigned long long)year,(unsigned long long)id);
 
     Vehicle* current = accident->vehicles;
-    while(current != NULL) {
+    while(current != NULL) { //On parcourt la liste de véhicules en les affichant un par un + on affiche toutes les victimes du véhicule
         print_vehicle(current);
         current = current->next;
-        printf("-------------------------\n");
+        printf("-------------------------\n"); //Mise en page
     }
 }
