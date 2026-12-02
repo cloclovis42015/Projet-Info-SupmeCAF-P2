@@ -14,70 +14,70 @@ Age* makeAge(int age,int ut,int g){      //creation d'un chainon age      l est 
 	Age* a=NULL;
 	a=malloc(sizeof(Age));
 	int** val= NULL; 
- 	val=calloc(sizeof(3,sizeof(int));//tableau de 3 par 3
+ 	val=calloc(sizeof(3,sizeof(int));//tableau de 3 par 3   colonne: ut, ligne: genre
 	for(int i=0;i<3;i++){
 		val[i]=NULL;
-		val[i]=malloc(sizeof(int)*3);
+		val[i]=malloc(sizeof(int)*3);  
  	if(age==NULL){
 		printf("erreur de segmentation lors de la création du chainon age");
 	    exit 1;
   	}
 	a->age=age;
 		
-	if(ut==0){            //homme conducteur
+	if(ut==0){            //conducteur non relevé 
 		if(g==0){
 		  val[0][0]=1;
 		}
 	}
 
-	if(ut==0){     //homme passager
+	if(ut==0){     //conducteur homme
 		if(g==1){
-		  val[0][0]=1;
+		  val[0][1]=1;
 		}
 	}
 
-	if(ut==0){    //homme pietons
+	if(ut==3){    //conducteur femme
 		if(g==2){
-		  val[0][0]=1;
+		  val[0][2]=1;
 		}
 	}
 
-	if(ut==1){      //femme conductrice
+	if(ut==1){      //passager non relevé
 		if(g==0){
-		  val[0][0]=1;
+		  val[1][0]=1;
 		}
 	}
 
 
-	if(ut==1){     //femme passagère
+	if(ut==1){     //passager homme
 		if(g==1){
-		  val[0][0]=1;
+		  val[1][1]=1;
 		}
 	}
 
-	if(ut==1){     //femme piétonne
-		if(g==2){
-		  val[0][0]=1;
+	if(ut==1){     //passagerfemme
+		if(g==3){
+		  val[1][2]=1;
 		}
 	}
 
 		
-	if(ut==2){     // non reseigné conducteur
+	if(ut==2){     //piéton non relevé
 		if(g==0){
-		  val[0][0]=1;
+		  val[2][0]=1;
 		}
 	}
 
 
-	if(ut==2){    // non renseigné passager
+	if(ut==2){    // piéton homme
 		if(g==1){
-		  val[0][0]=1;
+		  val[2][1]=1;
 		}
 	}
 
-	if(ut==2){   //non renseigné pieton
+	if(ut==2){   //pieton femme
 		if(g==2){
-		  val[0][0]=1;
+		  val[2][2]=1;
 		}
 	}
 
