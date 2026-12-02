@@ -1,4 +1,4 @@
-#include <graphics.h>    // A INSTALLER SUR PC
+#include <stdlib.h>   // A INSTALLER SUR PC
 //xmin: 0 en a droite, xmax 1920 à gauche et ymin 0 en haut et 1080 en bas
 
 void makeAxis(){
