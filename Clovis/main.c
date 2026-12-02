@@ -1,4 +1,6 @@
-#include "struct.h"
+#include "avl.h"
+#include "io.h"
+#include "lists.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
