@@ -54,3 +54,16 @@ AVLNode* search(AVLNode* node, uint64_t key) {
   }
   return search(node->right,key); // Récursif : Si la clé est plus grande -> Règle ABR on cherche à droite
 }
+
+/*Cette fonction récursive libère un AVL tout entier
+Elle prend en paramètre l'adresse d'un noeud d'AVL et libère le sous arbre gauche, droit et lui même ainsi que les véhicules et victimes de chaque noeud et sous noeud*/
+
+void free_tree(AVLNode* node) {
+    if (node == NULL) { //On est arrivé au bout d'une branche
+        return;
+    }
+    free_tree(node->left); //Libère récursivement tout le sous-arbre gauche
+    free_tree(node->right); //Libère récursivement tout le sous-arbre droit
+    free_vehicles(node->vehicles); //Libère le véhicule de chaque noeud et les victimes associées
+    free(node); //Libère le noeud en lui-même
+}
