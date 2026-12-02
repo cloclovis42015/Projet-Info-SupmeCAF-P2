@@ -90,7 +90,8 @@ Age* makeAge(int age,int ut,int g){      //creation d'un chainon age      l est 
 }
 
 Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon en fin de liste
-  Age* age=makeAge(age,ut,g);
+	// if make ahe vide??                 GERER LE CAS DE CREATION DU PREMIER CHAINON
+	Age* age=makeAge(age,ut,g);
   while(a->next!=NULL){
     if(a->age==age->age){
         for(int i=0; i<3;i++){
@@ -110,36 +111,9 @@ return a;
 }
 
 
-// CREER UNE FONCTION NOMBRE MAX DE VICTIMES POUR LE GRAPHIQUE    (int nb_victim=list->user_type[0]+list->user_type[1]+list->user_type[2]+1;  // nb de victime de l'age a +1)
 
 
 
-  
-main(){     // affichage de la liste A RECTIFIER pour afficher sous forme de graphique
-	Age* a=NULL;
-
-
-	int answer;
-  printf("Quel(s) graphique(s) voulez vous? \nAfficher les pourcentages de tous les types d'usagers et genres en fonction de l'age: taper 0 \nAfficher seulement les types d'usagers: taper 1 \nAfficher seulement les genres: taper 2\n Afficher un filtre: taper 3 \nSortir du programme : taper n'importe quel caractère");  ");   // A FAIRE: trouver les autres filtres ex: que femme, ou que conducteurs")
-  scanf("%d", &answer);
-	if(answer==3){
-			printf("Quel filtre voulez vous? \nHommes: 31 \nFemmes: 32 \nAutres: 33 \nConducteurs: 34 \nPassagers: 35 \nPiétons: 36\n");
-			scanf(%d, &answer);
-	}
-  makePercent(a,answer);
-     
-
-}
-    
-
-
-int main(){
-  Age* a=NULL;
-
-  
-  
-  a=makeAge(ut,g);
-  
 
   
 
