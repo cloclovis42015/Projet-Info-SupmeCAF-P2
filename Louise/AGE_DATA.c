@@ -58,20 +58,20 @@ Age* inserAge(Age* a,int ut,int g){     // insertion d'un chainon en fin de list
 
 
   
-void show(Age* a){     // affichage de la liste A RECTIFIER pour afficher sous forme de graphique
-  int answer;
-  printf("Quels graphiques voulez vous? \nafficher les graphiques de tous les types d'usagers et genres: taper 1 ...");   // A FAIRE: trouver les autres filtres ex: que femme, ou que conducteurs")
-  scanf("%d", &answer);
-  if(answer==1){
-    while(a!=NULL){  // A FAIRE appeler les fonction graphique
-      printf("age de la victime:%d",a->age)  // affichage des ages 
-      printf("\nnb de conducteurs:%d \nnb de passagers:%d \nnb de pietons:%d", a->user_type[0],a->user_type[1],a->user_type[2]);  //affichage des user type
-      printf("\nnb d'hommes:%d \nnb de femmes:%d \nnb de non renseignés:%d", a->gender[0],a->gender[1],a->gender[]); //affichage des gender
-      a=a->next;
+main(){     // affichage de la liste A RECTIFIER pour afficher sous forme de graphique
+	Age* a=NULL;
 
-      // APPELLER FONCTION GRAPH TQ GRAPH(Age* list, int case)  avec case==answer
-  }
-  // if(answer== ...)
+
+	int answer;
+  printf("Quel(s) graphique(s) voulez vous? \nAfficher les pourcentages de tous les types d'usagers et genres en fonction de l'age: taper 0 \nAfficher seulement les types d'usagers: taper 1 \nAfficher seulement les genres: taper 2\n Afficher un filtre: taper 3 \nSortir du programme : taper n'importe quel caractère");  ");   // A FAIRE: trouver les autres filtres ex: que femme, ou que conducteurs")
+  scanf("%d", &answer);
+	if(answer==3){
+			printf("Quel filtre voulez vous? \nHommes: 31 \nFemmes: 32 \nAutres: 33 \nConducteurs: 34 \nPassagers: 35 \nPiétons: 36\n");
+			scanf(%d, &answer);
+	}
+  makePercent(a,answer);
+     
+
 }
     
 
