@@ -23,12 +23,66 @@ Age* makeAge(int age,int ut,int g){      //creation d'un chainon age      l est 
 	    exit 1;
   	}
 	a->age=age;
-	if(ut==0){
+		
+	if(ut==0){            //homme conducteur
 		if(g==0){
 		  val[0][0]=1;
 		}
 	}
 
+	if(ut==0){     //homme passager
+		if(g==1){
+		  val[0][0]=1;
+		}
+	}
+
+	if(ut==0){    //homme pietons
+		if(g==2){
+		  val[0][0]=1;
+		}
+	}
+
+	if(ut==1){      //femme conductrice
+		if(g==0){
+		  val[0][0]=1;
+		}
+	}
+
+
+	if(ut==1){     //femme passagère
+		if(g==1){
+		  val[0][0]=1;
+		}
+	}
+
+	if(ut==1){     //femme piétonne
+		if(g==2){
+		  val[0][0]=1;
+		}
+	}
+
+		
+	if(ut==2){     // non reseigné conducteur
+		if(g==0){
+		  val[0][0]=1;
+		}
+	}
+
+
+	if(ut==2){    // non renseigné passager
+		if(g==1){
+		  val[0][0]=1;
+		}
+	}
+
+	if(ut==2){   //non renseigné pieton
+		if(g==2){
+		  val[0][0]=1;
+		}
+	}
+
+
+		
 			
   age->next=NULL;
   l++;
