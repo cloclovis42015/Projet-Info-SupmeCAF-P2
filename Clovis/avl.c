@@ -20,6 +20,66 @@ AVLNode* create_node(uint64_t key) {
     return node;
 }
 
+/*Cette fonction retourne la hauteur d'un noeud
+Elle prend en paramètre un noeud d'AVL et retourne sa hauteur ou NULL si le noeud vaut NULL*/
+
+int height(AVLNode* node) {
+  if (node == NULL) { //Robustesse
+    return 0;
+  }
+  else { 
+    return node->height; //Retourne la hauteur
+  }
+}
+
+/*Cette fonction met à jour la hauteur d'un noeud d'AVL après un ajout ou une permuitaiton par exemple ; elle suppose que les hauteurs des fils sont déjà correctes
+Elle prend en paramètre un noeud d'AVL dont on met la hauteur à jour et s'arrête si le noeud vaut NULL*/
+
+void update_height(AVLNode* node) {
+  if (node == NULL) { //Robustesse
+    return;
+  }
+  if (height(node->left) >= height(node->right)) { //Si la hauteur du fils gauche est plus grande ou égal à la hauteur du fils droit
+    node->height = 1 + height(node->left); //La hauteur vaut 1 + la hauteur du fils gauche
+  }
+  else {
+    node->height = 1 + height(node->right); //Sinon la hauteur vaut 1 + la hauteur du fils droit
+
+/*Retourne le facteur d'équilibre d'un noeud d'AVL
+Elle prend l'adresse d'un noeud de l'AVL en paramètre et retourne 0 si le noeud est NULL, sinon le nouveau facteur d'équilibre*/
+
+int balance_factor(AVLNode* node) {
+  if (node == NULL) { //Robustesse
+    return 0;
+  }
+  return height(node->right) - height(node->left);
+}
+
+/*Fonction qui applique la bonne rotation à un noeud déséquilibrer d'un AVL après une insertion
+Fonction qui prend l'adresse d'un noeud de l'AVL en paramètre à équilibrer et retourne NULL si le noeud vaut NULL, sinon retourne l'adresse de la racine du sous-arbre*/
+
+AVLNode* balance(AVLNode* node) {
+    if (node == NULL) { //Robustesse
+        return NULL;
+    }
+    update_height(node); //Met à jour la hauteur du noeud
+
+    int factor = balance_factor(node);
+    if ((factor < -1) && (balance_factor(node->left) <= 0)) { //déséquilibre gauche-gauche
+        node = right_rotation(node); //rotation droite
+    }
+    else if ((factor < -1) && (balance_factor(node->left) > 0)) { //déséquilibre gauche-droite
+        node = left_right_rotation(node); //double rotation gauche droite
+    }
+    else if ((factor > 1) && (balance_factor(node->right) >= 0)) { //déséquilibre droite-droite
+        node = left_rotation(node); //rotation gauche
+    }
+    else if ((factor > 1) && (balance_factor(node->right) < 0)) { //déséquilibre droite-gauche
+        node = right_left_rotation(node); //double rotation droite gauche
+    }
+    return node; //retourne le noeud équilibrer
+}
+
 /*Cette fonction récursive insère un noeud comportant une clé dans un AVL
 Elle prend en paramètre un noeud d'AVL et sa clé et retourne */
 
@@ -66,53 +126,6 @@ void free_tree(AVLNode* node) {
     free_tree(node->right); //Libère récursivement tout le sous-arbre droit
     free_vehicles(node->vehicles); //Libère le véhicule de chaque noeud et les victimes associées
     free(node); //Libère le noeud en lui-même
-}
-
-/*Fonction qui applique la bonne rotation à un noeud déséquilibrer d'un AVL après une insertion
-Fonction qui prend l'adresse d'un noeud de l'AVL en paramètre à équilibrer et retourne NULL si le noeud vaut NULL, sinon retourne l'adresse de la racine du sous-arbre*/
-
-AVLNode* balance(AVLNode* node) {
-    if (node == NULL) { //Robustesse
-        return NULL;
-    }
-    update_height(node); //Met à jour la hauteur du noeud
-
-    int factor = balance_factor(node);
-    if ((factor < -1) && (balance_factor(node->left) <= 0)) { //déséquilibre gauche-gauche
-        node = right_rotation(node); //rotation droite
-    }
-    else if ((factor < -1) && (balance_factor(node->left) > 0)) { //déséquilibre gauche-droite
-        node = left_right_rotation(node); //double rotation gauche droite
-    }
-    else if ((factor > 1) && (balance_factor(node->right) >= 0)) { //déséquilibre droite-droite
-        node = left_rotation(node); //rotation gauche
-    }
-    else if ((factor > 1) && (balance_factor(node->right) < 0)) { //déséquilibre droite-gauche
-        node = right_left_rotation(node); //double rotation droite gauche
-    }
-    return node; //retourne le noeud équilibrer
-}
-
-/*Retourne le facteur d'équilibre d'un noeud d'AVL
-Elle prend l'adresse d'un noeud de l'AVL en paramètre et retourne 0 si le noeud est NULL, sinon le nouveau facteur d'équilibre*/
-
-int balance_factor(AVLNode* node) {
-  if (node == NULL) { //Robustesse
-    return 0;
-  }
-  return height(node->right) - height(node->left);
-}
-
-/*Cette fonction retourne la hauteur d'un noeud
-Elle prend en paramètre un noeud d'AVL et retourne sa hauteur ou NULL si le noeud vaut NULL*/
-
-int height(AVLNode* node) {
-  if (node == NULL) { //Robustesse
-    return 0;
-  }
-  else { 
-    return node->height; //Retourne la hauteur
-  }
 }
 
 /*Cette fonction effectue une simple rotation droite
@@ -170,18 +183,5 @@ AVLNode* right_left_rotation(AVLNode* node) {
   node->right = right_rotation(node->right); //On effectue une rotation droite sur le fils droit
   return left_rotation(node); //On effectue une rotation gauche puis on retourne la racine du sous arbre
 }
-
-/*Cette fonction met à jour la hauteur d'un noeud d'AVL après un ajout ou une permuitaiton par exemple ; elle suppose que les hauteurs des fils sont déjà correctes
-Elle prend en paramètre un noeud d'AVL dont on met la hauteur à jour et s'arrête si le noeud vaut NULL*/
-
-void update_height(AVLNode* node) {
-  if (node == NULL) { //Robustesse
-    return;
-  }
-  if (height(node->left) >= height(node->right)) { //Si la hauteur du fils gauche est plus grande ou égal à la hauteur du fils droit
-    node->height = 1 + height(node->left); //La hauteur vaut 1 + la hauteur du fils gauche
-  }
-  else {
-    node->height = 1 + height(node->right); //Sinon la hauteur vaut 1 + la hauteur du fils droit
   }
 }
