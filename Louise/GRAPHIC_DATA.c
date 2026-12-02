@@ -194,7 +194,7 @@ if(case==35){  // cas mélange de tableaux    ici que passager
 
 
 
-if(case==36){  // cas mélange de tableaux    ici que conducteur
+if(case==36){  // cas mélange de tableaux    ici que piéton
             printf("AGE|     INCONNU   |   HOMME   |   FEMME\n");
             while(list!=NULL){
                   int a=list->age;
