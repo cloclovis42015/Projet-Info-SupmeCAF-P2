@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "avl.h"
+#include "lists.h"
 
 /*Cette fonction crée et alloue dynamiquement un noeud d'AVL
 Elle prend en paramètre la clé d'un accident et retourne l'adresse du sous arbre après insertion et rééquilibrage (sauf si c'est un doublon dans ce cas la on retourne l'arbre sans rien)
@@ -44,6 +45,8 @@ void update_height(AVLNode* node) {
   }
   else {
     node->height = 1 + height(node->right); //Sinon la hauteur vaut 1 + la hauteur du fils droit
+  }
+}
 
 /*Retourne le facteur d'équilibre d'un noeud d'AVL
 Elle prend l'adresse d'un noeud de l'AVL en paramètre et retourne 0 si le noeud est NULL, sinon le nouveau facteur d'équilibre*/
@@ -139,8 +142,7 @@ AVLNode* right_left_rotation(AVLNode* node) {
   node->right = right_rotation(node->right); //On effectue une rotation droite sur le fils droit
   return left_rotation(node); //On effectue une rotation gauche puis on retourne la racine du sous arbre
 }
-  }
-}
+
 
 /*Fonction qui applique la bonne rotation à un noeud déséquilibrer d'un AVL après une insertion
 Fonction qui prend l'adresse d'un noeud de l'AVL en paramètre à équilibrer et retourne NULL si le noeud vaut NULL, sinon retourne l'adresse de la racine du sous-arbre*/
