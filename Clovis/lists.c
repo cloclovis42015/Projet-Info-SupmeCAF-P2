@@ -1,4 +1,4 @@
-#include "struct.h"
+#include "avl.h"
 #include <stdio.h>
 #include <stdlib.h>
 
