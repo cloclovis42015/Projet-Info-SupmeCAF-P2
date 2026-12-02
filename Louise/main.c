@@ -6,11 +6,11 @@
 
 
 
-main(){ 
+main(){  //à rajouter au main de clovis
 	Age* a=NULL;
-
-
 	int answer;
+
+	a=read_file(argv[2]);
   printf("Quel(s) graphique(s) voulez vous? \nAfficher les pourcentages de tous les types d'usagers et genres en fonction de l'age: taper 0 \nAfficher seulement les types d'usagers: taper 1 \nAfficher seulement les genres: taper 2\n Afficher un filtre: taper 3 \nSortir du programme : taper n'importe quel caractère");  ");   // A FAIRE: trouver les autres filtres ex: que femme, ou que conducteurs")
   scanf("%d", &answer);
 	if(answer==3){
