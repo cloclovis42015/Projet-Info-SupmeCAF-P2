@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "struct.h"
+#include "avl.h"
 
 /*Cette fonction crée et alloue dynamiquement un noeud d'AVL
 Elle prend en paramètre la clé d'un accident et retourne l'adresse du sous arbre après insertion et rééquilibrage (sauf si c'est un doublon dans ce cas la on retourne l'arbre sans rien)
