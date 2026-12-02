@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "struct.h"
+#include "avl.h"
 
 /*Cette fonction construit l'AVL en extrayant les données du fichier
 Elle prend en paramètre le nom du fichier avec son extension et renvoie l'adresse de la racine de l'AVL tout juste créé
