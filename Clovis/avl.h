@@ -5,3 +5,4 @@ void free_tree(AVLNode* node);
 AVLNode* balance(AVLNode* node);
 int balance_factor(AVLNode* node);
 int height(AVLNode* node);
+AVLNode* right_rotation(AVLNode* A);
