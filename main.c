@@ -1,0 +1,68 @@
+#include "avl.h"
+#include "io.h"
+#include "lists.h"
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+int main(int argc,char* argv[]) {
+    if (argc != 3) {
+        printf("Problème d'argumentation de la fonction main lors de l'exécution dans la console\n");
+        return 1;
+    }
+
+    if (strcmp(argv[1],"CRASH_DATA") == 0) {
+        AVLNode* root = NULL;
+        root = read_file(argv[2]);
+
+        int a = 1;
+        while (a == 1) {
+            printf("Entrer l'année de l'accident rechercher :\n");
+            int year;
+            if (scanf("%d",&year) != 1) {
+                printf("Saisie invalide, fin du programme\n");
+                break;
+            }
+            printf("Entrer l'identifiant de l'accident rechercher :\n");
+            int id;
+            if (scanf("%d",&id) != 1) {
+                printf("Saisie invalide, fin du programme\n");
+                break;
+            }
+            if (id < 0 || id > 99999999) {
+                printf("Saisie invalide, fin du programme\n");
+                break;
+            }
+            uint64_t key = (uint64_t)year * (uint64_t)100000000 + (uint64_t)id;
+
+            AVLNode* accident = NULL;
+            accident = search(root,key);
+            if (accident == NULL) {
+                printf("L'accident est introuvable\n");
+            }
+            else {
+                print_accident(accident);
+            }
+            printf("Pour chercher un autre accident, appuyez sur 1 puis entrée\n");
+            printf("Pour quitter, entrer n'importe quel caractère puis appuyez sur entrée\n");
+            if (scanf("%d",&a) != 1) {
+                a = 0;
+            }
+        }
+        free_tree(root);
+    }
+
+    else if (strcmp(argv[1],"YEAR_DATA") == 0) {
+
+    }
+
+    else if (strcmp(argv[1],"AGE_DATA") == 0) {
+
+    }
+
+    else {
+        printf("Le mode que vous avez sélectionner est inconnu ; Fin du programme\n");
+        return 1;
+    }
+    return 0;
+}
