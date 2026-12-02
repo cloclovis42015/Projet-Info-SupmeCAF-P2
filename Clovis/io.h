@@ -30,5 +30,6 @@ struct AVLNode {
 typedef struct AVLNode AVLNode;
 
 AVLNode* read_file(const char* name);
+void print_accident(AVLNode* accident);
 
 #endif
