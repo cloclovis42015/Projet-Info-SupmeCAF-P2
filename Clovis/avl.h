@@ -8,3 +8,4 @@ int height(AVLNode* node);
 AVLNode* right_rotation(AVLNode* A);
 AVLNode* left_rotation(AVLNode* A);
 AVLNode* left_right_rotation(AVLNode* node);
+AVLNode* right_left_rotation(AVLNode* node);
