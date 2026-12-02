@@ -89,8 +89,8 @@ Age* makeAge(int age,int ut,int g){      //creation d'un chainon age      l est 
   return age;
 }
 
-Age* inserAge(Age* a,int ut,int g){     // insertion d'un chainon en fin de liste
-  Age* age=makeAge(l);
+Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon en fin de liste
+  Age* age=makeAge(age,ut,g);
   while(a->next!=NULL){
     if(a->age==age->age){
         for(int i=0; i<3;i++){
