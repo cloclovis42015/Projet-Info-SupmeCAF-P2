@@ -4,3 +4,4 @@ AVLNode* search(AVLNode* node, uint64_t key);
 void free_tree(AVLNode* node);
 AVLNode* balance(AVLNode* node);
 int balance_factor(AVLNode* node);
+int height(AVLNode* node);
