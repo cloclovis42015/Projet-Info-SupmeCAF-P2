@@ -1,6 +1,7 @@
 #include "avl.h"
 #include "io.h"
 #include "lists.h"
+#include "front_seat_death_rate.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -58,6 +59,16 @@ int main(int argc,char* argv[]) {
 
     else if (strcmp(argv[1],"AGE_DATA") == 0) {
 
+    }
+
+    else if (strcmp(argv[1],"PLACE_DU_MORT") == 0) {
+        float rate = front_seat_death_rate(argv[2]);
+        if (rate == -1) {
+            return 1;
+        }
+        else {
+            printf("%.2f %% des personnes décédées sur la route occupaient la place du passager\n",rate);
+        }
     }
 
     else {
