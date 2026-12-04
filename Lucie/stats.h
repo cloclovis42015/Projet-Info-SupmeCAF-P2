@@ -1,3 +1,4 @@
+#ifndef STATS_H
 #define STATS_H
 
 #define MIN_YEAR 2005         // première année du fichier 
@@ -17,3 +18,5 @@ typedef struct {
 
 void displayYear(const YearStats statsTab[], int year);
 void displayBestWorstYear(const YearStats statsTab[]);
+
+#endif
