@@ -1,4 +1,4 @@
-#include <stdlib.h>   /
+#include <stdlib.h>   
 
 void show(int a,int val1,int val2,int val3){
       printf("%d   |   %d  %   |   %d  %   |   %d  %\n", a,val1,val2,val3);
@@ -13,7 +13,7 @@ int makePercent(Age* list,int case){ // doit appeler fonction creer barre
          makePercent(list,2);
       } 
 
-    if (case==1){ // cas que ut
+    if(case==1){ // cas que ut
             printf("AGE|     CONDUCTEUR   |   PASSAGERS   |   PIETONS\n");
             while(list!=NULL){
                   int a=list->age;
