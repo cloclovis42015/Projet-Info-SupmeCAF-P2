@@ -96,7 +96,7 @@ int makePercent(Age* list,int case){ // doit appeler fonction creer barre
 
 
 
-if(case==32){  // cas mélange de tableaux    ici que femme
+      if(case==32){  // cas mélange de tableaux    ici que femme
             printf("AGE|     CONDUCTEUR   |   PASSAGERS   |   PIETONS\n");
             while(list!=NULL){
                   int a=list->age;
@@ -120,7 +120,7 @@ if(case==32){  // cas mélange de tableaux    ici que femme
       }      
 
 
-if(case==33){  // cas mélange de tableaux    ici que autre genre
+      if(case==33){  // cas mélange de tableaux    ici que autre genre
             printf("AGE|     CONDUCTEUR   |   PASSAGERS   |   PIETONS\n");
             while(list!=NULL){
                   int a=list->age;
@@ -145,7 +145,7 @@ if(case==33){  // cas mélange de tableaux    ici que autre genre
 
 
 
-if(case==34){  // cas mélange de tableaux    ici que conducteur
+      if(case==34){  // cas mélange de tableaux    ici que conducteur
             printf("AGE|     INCONNU   |   HOMME   |   FEMME\n");
             while(list!=NULL){
                   int a=list->age;
@@ -169,7 +169,7 @@ if(case==34){  // cas mélange de tableaux    ici que conducteur
       }      
 
 
-if(case==35){  // cas mélange de tableaux    ici que passager
+      if(case==35){  // cas mélange de tableaux    ici que passager
             printf("AGE|     INCONNU   |   HOMME   |   FEMME\n");
             while(list!=NULL){
                   int a=list->age;
@@ -194,7 +194,7 @@ if(case==35){  // cas mélange de tableaux    ici que passager
 
 
 
-if(case==36){  // cas mélange de tableaux    ici que piéton
+      if(case==36){  // cas mélange de tableaux    ici que piéton
             printf("AGE|     INCONNU   |   HOMME   |   FEMME\n");
             while(list!=NULL){
                   int a=list->age;
