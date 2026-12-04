@@ -1,5 +1,5 @@
-#ifndef DATA_AGE_H
-#define DATA_AGE_H
+#ifndef AGE_DATA_H
+#define AGE_DATA_H
 
 typedef struct Age{     // creation de la structure du Chainon age
   	int age;
