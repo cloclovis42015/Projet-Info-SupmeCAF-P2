@@ -5,7 +5,7 @@
 
 
 
-main(){  //à rajouter au main de clovis
+main(){              //RAJOUTE A CELUI DE CLOVIS C'EST FAIT
 	Age* a=NULL;
 	int answer;
 
