@@ -1,13 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct Age{     // creation de la structure du Chainon age
-  	int age;
-	  int** data;
-	  struct Age* next;
-}Age;
-
-
 
 
 Age* makeAge(int age,int ut,int g){      //creation d'un chainon age      
@@ -107,21 +100,21 @@ Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon en fin
          			 }
           		}
 			}
-     	   return a;
+     	    return a;
    		}
-		if(a->age<age->age){
-
-
-
-
-			
-    a=a->next;
-    
-  		}
 		
-			
-		a->next=age;
-		return a;
+		if(a->age<age->age){
+			Age* help=a->next;
+			a->next=age;
+			age->next=help;
+			free(help);
+		}
+	
+    	a=a->next;
+  	}
+				
+	a->next=age;
+	return a;
 }
 
 
