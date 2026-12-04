@@ -2,4 +2,4 @@
 
 #include "stats.h"
 
-void menu(const StatsAnnee tab[]);
+void runMenu(const YearStats statsTab[]);
