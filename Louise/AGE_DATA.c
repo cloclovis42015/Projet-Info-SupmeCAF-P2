@@ -10,18 +10,20 @@ typedef struct Age{     // creation de la structure du Chainon age
 
 
 
-Age* makeAge(int age,int ut,int g){      //creation d'un chainon age      l est la ligne du tableau
+Age* makeAge(int age,int ut,int g){      //creation d'un chainon age      
 	Age* a=NULL;
 	a=malloc(sizeof(Age));
+	if(a==NULL){
+		printf("erreur de segmentation lors de la création du chainon age");
+	    exit (1);
+	}
 	int** val= NULL; 
- 	val=calloc(sizeof(3,sizeof(int));//tableau de 3 par 3   colonne: ut, ligne: genre
+ 	val=calloc(3,sizeof(int));//tableau de 3 par 3   colonne: ut, ligne: genre
 	for(int i=0;i<3;i++){
 		val[i]=NULL;
-		val[i]=malloc(sizeof(int)*3);  
- 	if(age==NULL){
-		printf("erreur de segmentation lors de la création du chainon age");
-	    exit 1;
-  	}
+		val[i]=malloc(sizeof(int)*3);
+	}
+ 	
 	a->age=age;
 		
 	if(ut==0){            //conducteur non relevé 
