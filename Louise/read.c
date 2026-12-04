@@ -36,6 +36,7 @@ Age* read_file(const char* name) {
             gender = 0;
         
         }  
+        
         a= inserAge(a,key); //On insère le chainon dans la liste
         
        
