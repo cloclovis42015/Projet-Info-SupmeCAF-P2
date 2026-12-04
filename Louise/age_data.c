@@ -109,9 +109,17 @@ Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon en fin
 			}
      	   return a;
    		}
-    	a=a->next;
+		if(a->age<age->age){
+
+
+
+
+			
+    a=a->next;
     
   		}
+		
+			
 		a->next=age;
 		return a;
 }
