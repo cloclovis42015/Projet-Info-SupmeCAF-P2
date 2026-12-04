@@ -5,3 +5,5 @@
 
 void handleError(const char *message);
 void readFile(YearStats statsTab[], const char *fileName);
+
+#endif
