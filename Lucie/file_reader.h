@@ -2,5 +2,5 @@
 
 #include "stats.h"
 
-void erreur(const char *message);
-void lireFichier(StatsAnnee tab[], const char *nomFichier);
+void handleError(const char *message);
+void readFile(YearStats statsTab[], const char *fileName);
