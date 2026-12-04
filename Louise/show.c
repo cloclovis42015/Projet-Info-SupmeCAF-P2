@@ -1,4 +1,5 @@
 #include <stdlib.h>   
+#include <stdio.h>
 
 void show(int a,int val1,int val2,int val3){
       printf("%d   |   %d  %   |   %d  %   |   %d  %\n", a,val1,val2,val3);
