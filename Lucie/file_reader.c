@@ -4,72 +4,72 @@
 #include "file_reader.h"
 
 // Fonction : arrêt du programme avec message d'erreur 
-void erreur(const char *message)
+void handleError(const char *message)
 {
     fprintf(stderr, "ERREUR : %s\n", message);
     exit(EXIT_FAILURE);
 }
 
 // Fonction : lecture du fichier CSV
-void lireFichier(StatsAnnee tab[], const char *nomFichier)
+void readFile(YearStats statsTab[], const char *fileName)
 {
-    char ligne[TAILLE_LIGNE];        
-    char idCourant[TAILLE_ID];       
-    char idPrecedent[TAILLE_ID] = ""; 
-    int anneePrecedente = 0;         
-    int annee, gravite;              
-    int numLigne = 1;                
-    int nbLus;                       
+    char line[LINE_SIZE];          
+    char currentId[ID_SIZE];       
+    char previousId[ID_SIZE] = ""; 
+    int previousYear = 0;          
+    int year, gravity;             
+    int lineNum = 1;               
+    int readCount;                 
 
-    FILE *f = fopen(nomFichier, "r");
-    if (f == NULL) {                 
-        erreur("impossible d'ouvrir le fichier de donnees.");
+    FILE *file = fopen(fileName, "r");
+    if (file == NULL) {                 
+        handleError("impossible d'ouvrir le fichier de donnees.");
     }
 
-    if (fgets(ligne, TAILLE_LIGNE, f) == NULL) {
-        erreur("le fichier est vide.");
+    if (fgets(line, LINE_SIZE, file) == NULL) {
+        handleError("le fichier est vide.");
     }
 
-    while (fgets(ligne, TAILLE_LIGNE, f) != NULL) {
-        numLigne++;                  
+    while (fgets(line, LINE_SIZE, file) != NULL) {
+        lineNum++;                  
 
-        if (strlen(ligne) == TAILLE_LIGNE - 1 && ligne[TAILLE_LIGNE - 2] != '\n') {
-            fprintf(stderr, "ERREUR : ligne %d trop longue.\n", numLigne);
+        if (strlen(line) == LINE_SIZE - 1 && line[LINE_SIZE - 2] != '\n') {
+            fprintf(stderr, "ERREUR : ligne %d trop longue.\n", lineNum);
             exit(EXIT_FAILURE);
         }
 
-        nbLus = sscanf(ligne, "%d;%31[^;];%*[^;];%*[^;];%*[^;];%d",
-                       &annee, idCourant, &gravite);
-        if (nbLus != 3) {
-            fprintf(stderr, "ERREUR : ligne %d mal formatee.\n", numLigne);
+        readCount = sscanf(line, "%d;%31[^;];%*[^;];%*[^;];%*[^;];%d",
+                           &year, currentId, &gravity);
+        if (readCount != 3) {
+            fprintf(stderr, "ERREUR : ligne %d mal formatee.\n", lineNum);
             exit(EXIT_FAILURE);
         }
 
-        if (annee < ANNEE_MIN || annee > ANNEE_MAX) {
-            fprintf(stderr, "ERREUR : annee invalide (%d) ligne %d.\n", annee, numLigne);
+        if (year < MIN_YEAR || year > MAX_YEAR) {
+            fprintf(stderr, "ERREUR : annee invalide (%d) ligne %d.\n", year, lineNum);
             exit(EXIT_FAILURE);
         }
 
-        if (gravite < 1 || gravite > 4) {
-            fprintf(stderr, "ERREUR : gravite invalide (%d) ligne %d.\n", gravite, numLigne);
+        if (gravity < 1 || gravity > 4) {
+            fprintf(stderr, "ERREUR : gravite invalide (%d) ligne %d.\n", gravity, lineNum);
             exit(EXIT_FAILURE);
         }
 
-        int indice = annee - ANNEE_MIN;
+        int index = year - MIN_YEAR;
 
-        if (annee != anneePrecedente || strcmp(idCourant, idPrecedent) != 0) {
-            tab[indice].nbAccidents++;       
-            strcpy(idPrecedent, idCourant);  
-            anneePrecedente = annee;         
+        if (year != previousYear || strcmp(currentId, previousId) != 0) {
+            statsTab[index].accidentCount++;       
+            strcpy(previousId, currentId);  
+            previousYear = year;         
         }
 
-        switch (gravite) {
-            case 1: tab[indice].nbIndemnes++; break;
-            case 2: tab[indice].nbTues++;     break;
-            case 3: tab[indice].nbGraves++;   break;
-            case 4: tab[indice].nbLegers++;   break;
+        switch (gravity) {
+            case 1: statsTab[index].unharmedCount++; break;
+            case 2: statsTab[index].fatalCount++;    break;
+            case 3: statsTab[index].severeCount++;   break;
+            case 4: statsTab[index].lightCount++;    break;
         }
     }
 
-    fclose(f);   
+    fclose(file);   
 }
