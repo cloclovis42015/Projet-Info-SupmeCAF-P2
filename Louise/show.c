@@ -219,6 +219,10 @@ int makePercent(Age* list,int case){ // doit appeler fonction creer barre
       }      
 
 
+      else{
+            exit(1);
+      }
+}
 
 
 
