@@ -90,24 +90,28 @@ Age* makeAge(int age,int ut,int g){      //creation d'un chainon age      l est 
 }
 
 Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon en fin de liste
+	if(a==NULL){
+		a=makeage(age,ut,g);
+  	}
+	
 	// if make ahe vide??                 GERER LE CAS DE CREATION DU PREMIER CHAINON
-	Age* age=makeAge(age,ut,g);
-  while(a->next!=NULL){
-    if(a->age==age->age){
-        for(int i=0; i<3;i++){
-			for(int j=0;j<3;j++){
-          		if(age->data[i][j]==1){
-              		a->date[i][j]++;
-         		 }
-          	}
-		}
-        return a;
-    }
-    a=a->next;
+	Age* age=makeAge(age,ut,g){
+	while(a->next!=NULL){
+    	if(a->age==age->age){
+        	for(int i=0; i<3;i++){
+				for(int j=0;j<3;j++){
+          			if(age->data[i][j]==1){
+             	 		a->date[i][j]++;
+         			 }
+          		}
+			}
+     	   return a;
+   		}
+    	a=a->next;
     
-  }
-a->next=age;
-return a;
+  		}
+		a->next=age;
+		return a;
 }
 
 
