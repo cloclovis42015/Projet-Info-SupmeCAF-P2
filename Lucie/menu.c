@@ -3,33 +3,33 @@
 #include "stats.h"
 
 // Fonction : menu interactif
-void menu(const StatsAnnee tab[])
+void runMenu(const YearStats statsTab[])
 {
-    char saisie[TAILLE_LIGNE];   
-    int annee;                   
-    int continuer = 1;           
+    char input[LINE_SIZE];   
+    int year;                
+    int running = 1;         
 
-    while (continuer) {
+    while (running) {
         printf("\n--- MENU YEAR_DATA ---\n");
-        printf(" Entrez une annee (%d a %d)\n", ANNEE_MIN, ANNEE_MAX);
+        printf(" Entrez une annee (%d a %d)\n", MIN_YEAR, MAX_YEAR);
         printf(" Tapez -1 pour voir le bilan (meilleure/pire annee)\n");
         printf(" Tapez 0 pour quitter\n");
         printf("Votre choix : ");
 
-        if (fgets(saisie, TAILLE_LIGNE, stdin) == NULL) {
+        if (fgets(input, LINE_SIZE, stdin) == NULL) {
             break;               
         }
 
-        if (sscanf(saisie, "%d", &annee) != 1) {   
+        if (sscanf(input, "%d", &year) != 1) {   
             printf("Saisie invalide : tapez un nombre.\n");
-        } else if (annee == 0) {                   
-            continuer = 0;
-        } else if (annee == -1) {
-            afficherMeilleurePireAnnee(tab);
-        } else if (annee < ANNEE_MIN || annee > ANNEE_MAX) {  
+        } else if (year == 0) {                   
+            running = 0;
+        } else if (year == -1) {
+            displayBestWorstYear(statsTab);
+        } else if (year < MIN_YEAR || year > MAX_YEAR) {  
             printf("Annee hors intervalle.\n");
         } else {                                   
-            afficherAnnee(tab, annee);
+            displayYear(statsTab, year);
         }
     }
     printf("Au revoir !\n");
