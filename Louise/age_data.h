@@ -7,8 +7,6 @@ typedef struct Age{     // creation de la structure du Chainon age
 	  struct Age* next;
 }Age;
 
-
-Age* makeAge(int age,int ut,int g);
 Age* inserAge(Age* a,int age,int ut,int g);
 
 #endif
