@@ -3,7 +3,7 @@
 
 #include "stats.h"
 
-void handleError(const char *message);
-void readFile(YearStats statsTab[], const char *fileName);
+void handleError(const char *message); // fonction de gestion d'erreur
+void readFile(YearStats statsTab[], const char *fileName); // fonction pour lire le fichier CSV
 
 #endif
