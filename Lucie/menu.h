@@ -3,6 +3,6 @@
 
 #include "stats.h"
 
-void runMenu(const YearStats statsTab[]);
+void runMenu(const YearStats statsTab[]); // Déclare la fonction principale du menu interactif.
 
 #endif
