@@ -1,22 +1,21 @@
-#ifndef STATS_H
+#ifndef STATS_H // vérifie si la macro STATS_H n'a pas été encore définie
 #define STATS_H
 
-#define MIN_YEAR 2005         // première année du fichier 
-#define MAX_YEAR 2024         // dernière année du fichier 
-#define TOTAL_YEARS 20        // 2024 - 2005 + 1 = 20 années 
-#define LINE_SIZE 256         // taille max d'une ligne lue dans le CSV 
-#define ID_SIZE 32            // taille max d'un collision_id 
+#define MIN_YEAR    2005
+#define MAX_YEAR    2024
+#define TOTAL_YEARS (MAX_YEAR - MIN_YEAR + 1)   // 20 années
+#define LINE_SIZE   256                         // taille max d'une ligne du CSV
+#define ID_SIZE     32                          // taille max d'un collision_id
 
-// structure : statistiques d’une année.
+
+enum { ACCIDENTS, UNHARMED, FATAL, SEVERE, LIGHT, NB_COUNTERS }; // compteur d'une année
+
+
 typedef struct {
-    unsigned int accidentCount;   // nombre d'accidents de l'année
-    unsigned int unharmedCount;   // gravité 1 : indemnes
-    unsigned int fatalCount;      // gravité 2 : tués 
-    unsigned int severeCount;     // gravité 3 : blessés graves 
-    unsigned int lightCount;      // gravité 4 : blessés légers 
+    unsigned int count[NB_COUNTERS]; // stocke les statististiques d'une année
 } YearStats;
 
-void displayYear(const YearStats statsTab[], int year);
-void displayBestWorstYear(const YearStats statsTab[]);
+void displayYear(const YearStats statsTab[], int year); // afficher les stats d'une année spécifique
+void displayBestWorstYear(const YearStats statsTab[]); // afficher le bilan global (meilleure et pire année) 
 
-#endif
+#endif // fin de la condition ouverte par #ifndef
