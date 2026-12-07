@@ -2,6 +2,9 @@
 #include "io.h"
 #include "lists.h"
 #include "front_seat_death_rate.h"
+#include "age_data.h"
+#include "read.h"
+#include "show.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
