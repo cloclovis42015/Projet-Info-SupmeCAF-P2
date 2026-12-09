@@ -2,15 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-int max(int a,int b) {
-  if (a < b) {
-    return b;
-  }
-  else {
-    return a;
-  }
-}
-
 int read_file(const char* name, int tab[5][20]) {
     FILE* f = fopen(name,"r"); //On ouvre le fichier en lecture
     if (f == NULL) { //Robustesse
