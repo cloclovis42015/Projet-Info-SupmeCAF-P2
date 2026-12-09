@@ -1,101 +1,336 @@
+#include <stdlib.h>   
 #include <stdio.h>
-#include <stdlib.h>
 #include "age_data.h"
 
-
-
-Age* makeAge(int age,int ut,int g){      //creation d'un chainon age      
-	Age* a=NULL;
-	a=malloc(sizeof(Age));
-	if(a==NULL){
-		printf("erreur de segmentation lors de la création du chainon age\n");
-	    exit (1);
-	}
-	int** val= NULL; 
-	val=calloc(3,sizeof(int*));
-	if(val==NULL){
-	  printf("erreur de segmentation lors de la création des data de la struct\n");
-	    exit (1);
-	}
- 	for (int i = 0; i < 3; i++) {
-          val[i] = malloc(sizeof(int) * 3);
-          if(val[i]==NULL){
-            printf("erreur de segmentation lors de la création des data de la struct\n");
-	    exit (1);
-	}
-          for (int j = 0; j < 3; j++) {
-            val[i][j] = 0;
-          }
-        }
-        a->data = val;
- 	a->next=NULL;
-	a->age=age;
-	
-	// ut : 0 = conducteur, 1 = passager, 2 = piéton
-        // g  : 0 = non renseigné / autre, 1 = homme, 2 = femme
-        if (ut >= 0 && ut < 3 && g >= 0 && g < 3) {
-          a->data[ut][g] = 1;
-        }
-	
-  return a;
+void show(int a,int val1,int val2,int val3,int nb_vic){
+      printf("%3d  |   %3d    |   %3d    |   %3d    |          |     %6d      \n", a,val1,val2,val3,nb_vic);
 }
+   
+                                                    
 
-Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon  en triant
-        Age* new_age=makeAge(age,ut,g);
-	if(a==NULL || new_age->age <a->age){
-		new_age->next=a;
-		return new_age;
-  	}
-	
-                 
-	Age* curr =a;
-	while(curr !=NULL){
-    	  if(curr->age==new_age->age){
-            for(int i=0; i<3;i++){
-	      for(int j=0;j<3;j++){
-             	  curr->data[i][j]+=new_age->data[i][j];
-         	}
-              }
-              // Libération de new_age (et son tableau data) car il ne sera pas inséré
-            for (int i = 0; i < 3; i++) {
-                free(new_age->data[i]);
+void makePercent(Age* list,int option){ // doit appeler fonction creer barre
+
+   if(option==0){// cas "tout" donc faire un cas que gender et un cas que user_type
+         makePercent(list,1);
+         makePercent(list,2);
+      } 
+
+    else if(option==1){ // cas que ut
+            printf("AGE  |CONDUCTEUR|PASSAGERS |PIETONS   |          |NB VICTIMES\n");
+            while(list!=NULL){
+                  int a=list->age;
+                  int percent=0;
+                  int c=list->data[0][1]+list->data[0][2]+list->data[0][0];
+                  int pa=list->data[1][1]+list->data[1][2]+list->data[1][0];
+                  int pi=list->data[2][1]+list->data[2][2]+list->data[2][0];
+                  for(int i=0;i<3;i++){
+                        for(int j=0;j<3;j++){
+                               percent+=list->data[i][j];
+                        }
+                  }
+
+                  
+
+                  c=(c*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                  c=(int)c;
+                  pa=(pa*100)/percent;  //idem pour les passagers
+                  pa=(int)pa;
+                  pi=(pi*100)/percent;  //idem pour les pietons
+                  pi=(int)pi;
+                  if (a != 255) {
+                      show(a,c,pa,pi,percent);
+                    }
+                  list=list->next;
+            }     
+      }
+
+
+      else if (option==2){ // cas que gender
+            printf("AGE  |INCONNU   |  HOMME   |FEMME     |          |NB VICTIMES\n");
+            while(list!=NULL){
+                  int a=list->age;
+                  int percent=0;
+                  int nr=list->data[0][0]+list->data[1][0]+list->data[2][0];   //somme des nr pour calculer le nb tot de nr de l'age a
+                  int h=list->data[1][1]+list->data[0][1]+list->data[2][1];
+                  int f=list->data[2][2]+list->data[1][2]+list->data[0][2];
+                  for(int i=0;i<3;i++){
+                        for(int j=0;j<3;j++){
+                               percent+=list->data[i][j];
+                        }
+                  }
+
+                  
+
+                  nr=(nr*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                  nr=(int)(nr);
+                  h=(h*100)/percent;  //idem pour les passagers
+                  h=(int)(h);
+                  f=(f*100)/percent;  //idem pour les pietons
+                  f=(int)(f);
+                  if (a != 255) {
+                      show(a,nr,h,f,percent);
+                    }
+                  
+                  list=list->next;
             }
-            free(new_age->data);
-            free(new_age);
-            return a;
-	    }
-	    
-     	  
-		
-	  if(curr->next == NULL ||curr->next->age > new_age->age){   //insertion apres si on est en fin de liste ou avant un âge plus grand
-	      
-	      new_age->next=curr->next;
-	      curr->next=new_age;
-	      return a;
-	    }
-	
-    	curr=curr->next;
-  	}
-				
-	
-	return a;
+        }
+
+      else if(option==31){  // cas mélange de tableaux    ici que homme
+            printf("              POURCENTAGES DES HOMMES\n");
+            printf("AGE  |CONDUCTEUR|PASSAGERS |PIETONS   |          |NB VICTIMES\n");
+            while(list!=NULL){
+                  int a=list->age;
+                  int percent=list->data[1][1]+list->data[0][1]+list->data[2][1];
+                  if(percent ==0){
+                    show(a,0,0,0,0);
+                  }
+                  else{
+                  int c= list->data[0][1];
+                  int pa=list->data[1][1];
+                  int pi=list->data[2][1];
+                  
+
+
+                  c=(c*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                  c=(int)(c);
+                  pa=(pa*100)/percent;  //idem pour les passagers
+                  pa=(int)(pa);
+                  pi=(pi*100)/percent;  //idem pour les pietons
+                  pi=(int)(pi);
+                  if (a != 255) {
+                      show(a,c,pa,pi,percent);
+                    }
+                  }
+
+
+                  list=list->next;
+
+            }
+      }      
+
+
+
+
+      else if(option==32){  // cas mélange de tableaux    ici que femme
+            printf("              POURCENTAGES DES FEMMES\n");
+            printf("AGE  |CONDUCTEUR|PASSAGERS |PIETONS   |          |NB VICTIMES\n");
+            while(list!=NULL){
+                  int a=list->age;
+                  int percent=list->data[1][2]+list->data[0][2]+list->data[2][2];
+                  if(percent ==0){
+                    show(a,0,0,0,0);
+                  }
+                  else{
+                    int c= list->data[0][2];
+                    int pa=list->data[1][2];
+                    int pi=list->data[2][2];
+
+                    c=(c*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                    c=(int)(c);
+                    pa=(pa*100)/percent;  //idem pour les passagers
+                    pa=(int)(pa);
+                    pi=(pi*100)/percent;  //idem pour les pietons
+                    pi=(int)(pi);
+                    if (a != 255) {
+                      show(a,c,pa,pi,percent);
+                    }
+                }
+
+                  list=list->next;
+
+            }
+      }      
+
+
+     else if(option==33){  // cas mélange de tableaux    ici que autre genre
+            printf("             POURCENTAGES DES NON RENSIGNES\n");
+            printf("AGE  |CONDUCTEUR|PASSAGERS |PIETONS   |          |NB VICTIMES\n");
+            while(list!=NULL){
+                  int a=list->age;
+                  int percent=list->data[1][0]+list->data[0][0]+list->data[2][0];
+                  if(percent ==0){
+                    show(a,0,0,0,0);
+                  }
+                  else{
+                  int c= list->data[0][0];
+                  int pa=list->data[1][0];
+                  int pi=list->data[2][0];
+
+                  c=(c*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                  c=(int)(c);
+                  pa=(pa*100)/percent;  //idem pour les passagers
+                  pa=(int)(pa);
+                  pi=(pi*100)/percent;  //idem pour les pietons
+                  pi=(int)(pi);
+                  if (a != 255) {
+                      show(a,c,pa,pi,percent);
+                    }
+                  }
+
+                  list=list->next;
+
+            }
+      }      
+
+
+
+      else if(option==34){  // cas mélange de tableaux    ici que conducteur
+            printf("              POURCENTAGES DES CONDUCTEURS\n");
+            printf("AGE  |INCONNU   |  HOMME   |FEMME     |          |NB VICTIMES\n");
+            while(list!=NULL){
+                  int a=list->age;
+                  int percent=list->data[0][2]+list->data[0][1]+list->data[0][0];
+                  if(percent ==0){
+                    show(a,0,0,0,0);
+                  }
+                  
+                  else{
+                    int nr= list->data[0][0];
+                    int h=list->data[0][1];
+                    int f=list->data[0][2];
+
+                    nr=(nr*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                    nr=(int)(nr);
+                    h=(h*100)/percent;  //idem pour les passagers
+                    h=(int)(h);
+                    f=(f*100)/percent;  //idem pour les pietons
+                    f=(int)(f);
+                    if (a != 255) {
+                      show(a,nr,h,f,percent);
+                    }
+                  }
+
+
+                  list=list->next;
+
+            }
+      }      
+
+
+      else if(option==35){  // cas mélange de tableaux    ici que passager
+            printf("              POURCENTAGES DES PASSAGERS\n");
+            printf("AGE  |INCONNU   |  HOMME   |FEMME     |          |NB VICTIMES\n");
+            while(list!=NULL){
+                  int a=list->age;
+                  int percent=list->data[1][2]+list->data[1][1]+list->data[1][0];
+                  if(percent ==0){
+                    show(a,0,0,0,0);
+                  }
+                  
+                  else{
+                  int nr= list->data[1][0];
+                  int h=list->data[1][1];
+                  int f=list->data[1][2];
+
+                 nr=(nr*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                  nr=(int)(nr);
+                  h=(h*100)/percent;  //idem pour les passagers
+                  h=(int)(h);
+                  f=(f*100)/percent;  //idem pour les pietons
+                  f=(int)(f);
+                  if (a != 255) {
+                      show(a,nr,h,f,percent);
+                    }
+                  }
+
+
+                  list=list->next;
+
+            }
+      }      
+
+
+
+      else if(option==36){  // cas mélange de tableaux    ici que piéton
+            printf("              POURCENTAGES DES PIETONS\n");
+            printf("AGE  |INCONNU   |  HOMME   |FEMME     |          |NB VICTIMES\n");
+            while(list!=NULL){
+                  int a=list->age;
+                  int percent=list->data[2][2]+list->data[2][1]+list->data[2][0];
+                  if(percent ==0){
+                    show(a,0,0,0,0);
+                  }
+                  
+                  else{
+                  int nr= list->data[2][0];
+                  int h=list->data[2][1];
+                  int f=list->data[2][2];
+
+                 nr=(nr*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                  nr=(int)(nr);
+                  h=(h*100)/percent;  //idem pour les passagers
+                  h=(int)(h);
+                  f=(f*100)/percent;  //idem pour les pietons
+                  f=(int)(f);
+                  if (a != 255) {
+                      show(a,nr,h,f,percent);
+                    }
+                  }
+
+
+                  list=list->next;
+
+            }
+      }      
+
+
+      else{
+            printf("Option inconnue(%d)",option);
+      }
+      
 }
 
 
-void freeAge(Age* a){
-  Age* curr= a;
-    while(curr!= NULL) { //On parcourt la liste de victimes et tant qu'elle n'est pas nulle, on libère un par un les victimes
-        a = a->next;
-        free(curr);
-        curr = a;
-    }
-}
 
 
 
 
 
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
