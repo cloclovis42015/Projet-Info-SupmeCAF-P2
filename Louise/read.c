@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "data_age.h"
+#include "age_data.h"
 
 /*Cette fonction construit la liste chainée en extrayant les données du fichier
 Elle prend en paramètre le nom du fichier avec son extension et renvoie l'adresse d'un chainon
@@ -36,8 +36,9 @@ Age* read_file(const char* name) {
             gender = 0;
         
         }  
+        user_type=(int)user_type;
         
-        a= inserAge(a,key); //On insère le chainon dans la liste
+        a= inserAge(a,age,user_type,gender); //On insère le chainon dans la liste
         
        
 
