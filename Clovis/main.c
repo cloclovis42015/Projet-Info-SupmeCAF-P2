@@ -56,10 +56,10 @@ int main(int argc,char* argv[]) {
         free_tree(root);
     }
 
-    else if (strcmp(argv[1],"YEAR_DATA") == 0) {
+    else if (strcmp(argv[1],"AGE_DATA") == 0) {
 		Age* age=NULL;
 		int answer;
-		a=read_file(argv[2]);
+		age=read_file(argv[2]);
 		
 		int i=1;
 		while(i==1){
@@ -72,17 +72,17 @@ int main(int argc,char* argv[]) {
 			scanf("%d", &answer);
 			if(answer==3){
 				printf("Quel filtre voulez vous? \nHommes: 31 \nFemmes: 32 \nAutres: 33 \nConducteurs: 34 \nPassagers: 35 \nPiétons: 36\n");
-				scanf(%d, &answer);
+				scanf("%d", &answer);
 			}
 			makePercent(age,answer);
 
 			printf("Pour chercher un autre accident, appuyez sur 1 puis entrée\n");
             printf("Pour quitter, entrer n'importe quel caractère puis appuyez sur entrée\n");
-            if (scanf("%d",&a) != 1) {
-                a = 0;
+            if (scanf("%d",&i) != 1) {
+                i = 0;
             }
         }
-        free(age);
+        freeAge(age);  // A CREER
     }
 
 
@@ -91,7 +91,7 @@ int main(int argc,char* argv[]) {
 
     }
 
-    else if (strcmp(argv[1],"AGE_DATA") == 0) {
+    else if (strcmp(argv[1],"YEAR_DATA") == 0) {
 
     }
 
