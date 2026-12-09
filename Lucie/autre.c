@@ -36,7 +36,7 @@ int read_file(const char* name, int tab[5][20]) {
       if (year < 2025 && year > 2004) {
         int indice = (int)(year - 2005);
         
-        if (collision_id < 100000 && deja_vu[indice][collision_id] == 0) {
+        if (collision_id < 150000 && deja_vu[indice][collision_id] == 0) {
           deja_vu[indice][collision_id] = 1; // On le coche comme vu
           tab[0][indice]++;                  // On ajoute +1 accident
         }
