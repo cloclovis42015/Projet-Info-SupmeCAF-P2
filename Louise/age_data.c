@@ -8,113 +8,76 @@ Age* makeAge(int age,int ut,int g){      //creation d'un chainon age
 	Age* a=NULL;
 	a=malloc(sizeof(Age));
 	if(a==NULL){
-		printf("erreur de segmentation lors de la création du chainon age");
+		printf("erreur de segmentation lors de la création du chainon age\n");
 	    exit (1);
 	}
 	int** val= NULL; 
- 	val=calloc(3,sizeof(int));//tableau de 3 par 3   colonne: ut, ligne: genre
-	for(int i=0;i<3;i++){
-		val[i]=NULL;
-		val[i]=malloc(sizeof(int)*3);
+	val=calloc(3,sizeof(int*));
+	if(val==NULL){
+	  printf("erreur de segmentation lors de la création des data de la struct\n");
+	    exit (1);
 	}
- 	
+ 	for (int i = 0; i < 3; i++) {
+          val[i] = malloc(sizeof(int) * 3);
+          if(val[i]==NULL){
+            printf("erreur de segmentation lors de la création des data de la struct\n");
+	    exit (1);
+	}
+          for (int j = 0; j < 3; j++) {
+            val[i][j] = 0;
+          }
+        }
+        a->data = val;
+ 	a->next=NULL;
 	a->age=age;
-		
-	if(ut==0){            //conducteur non relevé 
-		if(g==0){
-		  val[0][0]=1;
-		}
-	}
-
-	if(ut==0){     //conducteur homme
-		if(g==1){
-		  val[0][1]=1;
-		}
-	}
-
-	if(ut==3){    //conducteur femme
-		if(g==2){
-		  val[0][2]=1;
-		}
-	}
-
-	if(ut==1){      //passager non relevé
-		if(g==0){
-		  val[1][0]=1;
-		}
-	}
-
-
-	if(ut==1){     //passager homme
-		if(g==1){
-		  val[1][1]=1;
-		}
-	}
-
-	if(ut==1){     //passagerfemme
-		if(g==3){
-		  val[1][2]=1;
-		}
-	}
-
-		
-	if(ut==2){     //piéton non relevé
-		if(g==0){
-		  val[2][0]=1;
-		}
-	}
-
-
-	if(ut==2){    // piéton homme
-		if(g==1){
-		  val[2][1]=1;
-		}
-	}
-
-	if(ut==2){   //pieton femme
-		if(g==2){
-		  val[2][2]=1;
-		}
-	}
-
-
-		
-			
-  age->next=NULL;
-  l++;
-  return age;
+	
+	// ut : 0 = conducteur, 1 = passager, 2 = piéton
+        // g  : 0 = non renseigné / autre, 1 = homme, 2 = femme
+        if (ut >= 0 && ut < 3 && g >= 0 && g < 3) {
+          a->data[ut][g] = 1;
+        }
+	
+  return a;
 }
 
-Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon en fin de liste
-	if(a==NULL){
-		a=makeage(age,ut,g);
+Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon  en triant
+        Age* new_age=makeAge(age,ut,g);
+	if(a==NULL || new_age->age <a->age){
+		new_age->next=a;
+		return new_age;
   	}
 	
-	// if make ahe vide??                 GERER LE CAS DE CREATION DU PREMIER CHAINON
-	Age* age=makeAge(age,ut,g){
-	while(a->next!=NULL){
-    	if(a->age==age->age){
-        	for(int i=0; i<3;i++){
-				for(int j=0;j<3;j++){
-          			if(age->data[i][j]==1){
-             	 		a->date[i][j]++;
-         			 }
-          		}
-			}
-     	    return a;
-   		}
+                 
+	Age* curr =a;
+	while(curr !=NULL){
+    	  if(curr->age==new_age->age){
+            for(int i=0; i<3;i++){
+	      for(int j=0;j<3;j++){
+             	  curr->data[i][j]+=new_age->data[i][j];
+         	}
+              }
+              // Libération de new_age (et son tableau data) car il ne sera pas inséré
+            for (int i = 0; i < 3; i++) {
+                free(new_age->data[i]);
+            }
+            free(new_age->data);
+            free(new_age);
+            return a;
+	    }
+	    
+     	  
 		
-		if(a->age<age->age){
-			Age* help=a->next;
-			a->next=age;
-			age->next=help;
-			free(help);
-		}
+	  if(curr->next == NULL ||curr->next->age > new_age->age){   //insertion apres si on est en fin de liste ou avant un âge plus grand
+	      
+	      new_age->next=curr->next;
+	      curr->next=new_age;
+	      return a;
+	    }
 	
-    	a=a->next;
+    	curr=curr->next;
   	}
 				
-	a->next=age;
+	
 	return a;
 }
 
@@ -123,6 +86,8 @@ Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon en fin
 
 
 
+
   
+
 
 
