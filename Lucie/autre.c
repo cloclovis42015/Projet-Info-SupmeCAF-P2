@@ -34,7 +34,7 @@ int read_file(const char* name, int tab[5][20]) {
 
     while ((n = fscanf(f,"%u;%u;%u;%u;%u;%u;%u;%u;%d",&year,&collision_id,&vehicle_id,&location,&user_type,&severity,&gender,&birth_year,&purpose)) == 9) { //On lit la ligne entière en stockant les valeurs dans les variables déclarées au dessus ; On vérifie par la même occasion que fscanf a bien lu 9 valeurs
       if (year < 2025 && year > 2004) {
-        int indice = (int)(year - 2005);
+        int indice = (int)year - 2005;
         
         if (collision_id < 150000 && deja_vu[indice][collision_id] == 0) {
           deja_vu[indice][collision_id] = 1; // On le coche comme vu
