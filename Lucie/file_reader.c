@@ -1,75 +1,102 @@
-#include <stdio.h>   
-#include <stdlib.h>  
-#include <string.h>  
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
 #include "file_reader.h"
 
-// Fonction : arrêt du programme avec message d'erreur 
+#define NB_FIELDS 9      // year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpose
+#define COL_ID    1
+#define COL_SEV   5
+
+// Arret du programme avec un message d'erreur
 void handleError(const char *message)
 {
     fprintf(stderr, "ERREUR : %s\n", message);
     exit(EXIT_FAILURE);
 }
 
-// Fonction : lecture du fichier CSV
+// Arret avec un message d'erreur contenant le numero de ligne
+static void lineError(const char *message, int lineNum)
+{
+    fprintf(stderr, "ERREUR : %s (ligne %d).\n", message, lineNum);
+    exit(EXIT_FAILURE);
+}
+
+// Convertit un champ en entier ; renvoie 0 si le champ n'est pas un nombre valide
+static int toInt(const char *field, long *value)
+{
+    char *end;
+    *value = strtol(field, &end, 10);
+    return end != field && (*end == '\0' || *end == '\n' || *end == '\r');
+}
+
+// Lecture du CSV : remplit statsTab (une case par annee)
 void readFile(YearStats statsTab[], const char *fileName)
 {
-    char line[LINE_SIZE];          
-    char currentId[ID_SIZE];       
-    char previousId[ID_SIZE] = ""; 
-    int previousYear = 0;          
-    int year, gravity;             
-    int lineNum = 1;               
-    int readCount;                 
+    char line[LINE_SIZE];
+    char previousId[ID_SIZE] = "";
+    int previousYear = 0;
+    int lineNum = 1;
+    unsigned int unknownSeverity = 0;   // lignes sans gravite exploitable (ex: 0)
 
     FILE *file = fopen(fileName, "r");
-    if (file == NULL) {                 
-        handleError("impossible d'ouvrir le fichier de donnees.");
+    if (file == NULL) {
+        fprintf(stderr, "ERREUR : impossible d'ouvrir '%s' : %s\n",
+                fileName, strerror(errno));
+        exit(EXIT_FAILURE);
     }
-
-    if (fgets(line, LINE_SIZE, file) == NULL) {
+    if (fgets(line, LINE_SIZE, file) == NULL) {   // ligne d'en-tete
         handleError("le fichier est vide.");
     }
 
     while (fgets(line, LINE_SIZE, file) != NULL) {
-        lineNum++;                  
-
-        if (strlen(line) == LINE_SIZE - 1 && line[LINE_SIZE - 2] != '\n') {
-            fprintf(stderr, "ERREUR : ligne %d trop longue.\n", lineNum);
-            exit(EXIT_FAILURE);
+        lineNum++;
+        if (strchr(line, '\n') == NULL && !feof(file)) {
+            lineError("ligne trop longue", lineNum);
         }
 
-        readCount = sscanf(line, "%d;%31[^;];%*[^;];%*[^;];%*[^;];%d",
-                           &year, currentId, &gravity);
-        if (readCount != 3) {
-            fprintf(stderr, "ERREUR : ligne %d mal formatee.\n", lineNum);
-            exit(EXIT_FAILURE);
+        // Decoupage en champs (accepte les champs vides)
+        char *fields[NB_FIELDS];
+        int n = 0;
+        char *p = line;
+        fields[n++] = p;
+        while (n < NB_FIELDS && (p = strchr(p, ';')) != NULL) {
+            *p++ = '\0';
+            fields[n++] = p;
+        }
+        if (n < NB_FIELDS) {
+            lineError("ligne mal formatee", lineNum);
         }
 
+        long year, severity;
+        if (!toInt(fields[0], &year) || !toInt(fields[COL_SEV], &severity)) {
+            lineError("ligne mal formatee", lineNum);
+        }
         if (year < MIN_YEAR || year > MAX_YEAR) {
-            fprintf(stderr, "ERREUR : annee invalide (%d) ligne %d.\n", year, lineNum);
-            exit(EXIT_FAILURE);
+            lineError("annee invalide", lineNum);
+        }
+        if (strlen(fields[COL_ID]) >= ID_SIZE) {
+            lineError("collision_id trop long", lineNum);
         }
 
-        if (gravity < 1 || gravity > 4) {
-            fprintf(stderr, "ERREUR : gravite invalide (%d) ligne %d.\n", gravity, lineNum);
-            exit(EXIT_FAILURE);
+        YearStats *s = &statsTab[year - MIN_YEAR];
+
+        // Nouvel accident si (annee, id) change (lignes d'un accident consecutives)
+        if (year != previousYear || strcmp(fields[COL_ID], previousId) != 0) {
+            s->count[ACCIDENTS]++;
+            strcpy(previousId, fields[COL_ID]);
+            previousYear = (int)year;
         }
-
-        int index = year - MIN_YEAR;
-
-        if (year != previousYear || strcmp(currentId, previousId) != 0) {
-            statsTab[index].accidentCount++;       
-            strcpy(previousId, currentId);  
-            previousYear = year;         
-        }
-
-        switch (gravity) {
-            case 1: statsTab[index].unharmedCount++; break;
-            case 2: statsTab[index].fatalCount++;    break;
-            case 3: statsTab[index].severeCount++;   break;
-            case 4: statsTab[index].lightCount++;    break;
+        if (severity >= 1 && severity <= 4) {
+            s->count[severity]++;   // 1=indemne, 2=tue, 3=grave, 4=leger
+        } else {
+            unknownSeverity++;      // gravite non renseignee : ignoree
         }
     }
+    fclose(file);
 
-    fclose(file);   
+    if (unknownSeverity > 0) {
+        fprintf(stderr, "Attention : %u ligne(s) avec une gravite non renseignee "
+                        "(non comptees dans les gravites).\n", unknownSeverity);
+    }
 }
