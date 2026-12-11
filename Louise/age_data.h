@@ -8,6 +8,7 @@ typedef struct Age{     // creation de la structure du Chainon age
 }Age;
 
 Age* inserAge(Age* a,int age,int ut,int g);
+void freeAge(Age* a);
 
 #endif
 
