@@ -99,8 +99,11 @@ void print_victim(Victim* victim, int num) {
     else if (victim->severity == 3) {
         printf("Sévérité : Blessé Grave\n");
     }
-    else {
+    else if (victim->severity == 4) {
         printf("Sévérité : Blessé Léger\n");
+    }
+    else {
+        printf("Sévérité : Inconnue\n");
     }
 }
 
