@@ -11,7 +11,7 @@ Age* makeAge(int age,int ut,int g){      //creation d'un chainon age
 		printf("erreur de segmentation lors de la création du chainon age\n");
 	    exit (1);
 	}
-	int** val= NULL; 
+	int** val= NULL;     //alloction du tableau de la structure d'un chainon
 	val=calloc(3,sizeof(int*));
 	if(val==NULL){
 	  printf("erreur de segmentation lors de la création des data de la struct\n");
@@ -28,12 +28,12 @@ Age* makeAge(int age,int ut,int g){      //creation d'un chainon age
           }
         }
         a->data = val;
- 	a->next=NULL;
-	a->age=age;
+ 		a->next=NULL;
+		a->age=age;
 	
-	// ut : 0 = conducteur, 1 = passager, 2 = piéton
+		// ut : 0 = conducteur, 1 = passager, 2 = piéton
         // g  : 0 = non renseigné / autre, 1 = homme, 2 = femme
-        if (ut >= 0 && ut < 3 && g >= 0 && g < 3) {
+        if (ut >= 0 && ut < 3 && g >= 0 && g < 3) {  //placement du user_type/gender dans la bonne case du tableau double
           a->data[ut][g] = 1;
         }
 	
@@ -48,15 +48,15 @@ Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon  en tr
   	}
 	
                  
-	Age* curr =a;
-	while(curr !=NULL){
-    	  if(curr->age==new_age->age){
-            for(int i=0; i<3;i++){
-	      for(int j=0;j<3;j++){
-             	  curr->data[i][j]+=new_age->data[i][j];
-         	}
-              }
-              // Libération de new_age (et son tableau data) car il ne sera pas inséré
+	Age* curr = a;
+	while(curr !=NULL){       //vérification de la place du nouveau chainon à chaque chainon de la liste
+    	if(curr->age==new_age->age){   // si age egaux entre le nouveau chainon et un des ages déja renrtés dans la liste, on additionne les valeurs de data du chainon avec celles de l'age commun
+        	for(int i=0; i<3;i++){
+	      		for(int j=0;j<3;j++){
+             		curr->data[i][j]+=new_age->data[i][j];
+         		}
+            }
+            // Libération de new_age (et son tableau data) car il ne sera pas inséré
             for (int i = 0; i < 3; i++) {
                 free(new_age->data[i]);
             }
@@ -93,6 +93,14 @@ void freeAge(Age* a){
 }
 
 
-  
+
+
+/*
+if(answer!=0 || answer!=1 || answer!=2 || answer!=30 || answer!=31 || answer!=32 || answer!=33 || answer!=34 || answer!=35 || answer!=36){
+	i=0;
+	freeAge(age);  //vide la liste
+	exit(1);
+}
+ */ 
 
 
