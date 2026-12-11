@@ -39,7 +39,7 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
                 pa=(int)pa;
                 pi=(pi*100)/percent;  //idem pour les pietons
                 pi=(int)pi;
-                if (a != 255) {
+                if (a != 255) { // on n'affiche pas les ages "erreurs"
                 	show(a,c,pa,pi,percent);
                 }
 			
