@@ -2,11 +2,11 @@
 #include <stdlib.h>
 
 void print_year(int tab[5][20],int year) {
-    if (year > 2024 || year < 2005) {
+    if (year > 2024 || year < 2005) {  //vérifie que l'année est bien comprise entre 2005 et 2024 inclus, évite un accès hors limites dans le tableau tab dont les colonnes vont de 0 à 19
         printf("Erreur affichage\n");
         exit(1);
     }
-    int tab_year = year - 2005;
+    int tab_year = year - 2005; //convertit l'année en idince de colonne
     printf("=======================================\n");
     printf("   Statistique de l'année %d :\n",year);
     printf("=======================================\n");
