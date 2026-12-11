@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-int read_file(const char* name, int tab[5][20]) {
+int read_file_YEAR(const char* name, int tab[5][20]) {
     FILE* f = fopen(name,"r"); //On ouvre le fichier en lecture
     if (f == NULL) { //vérifie que l'ouverture à réussi (fichier existant etc...) 
         printf("Erreur lecture fichier\n");
@@ -34,11 +34,11 @@ int read_file(const char* name, int tab[5][20]) {
 
     while ((n = fscanf(f,"%u;%u;%u;%u;%u;%u;%u;%u;%d",&year,&collision_id,&vehicle_id,&location,&user_type,&severity,&gender,&birth_year,&purpose)) == 9) { //On lit la ligne entière en stockant les valeurs dans les variables déclarées au dessus ; On vérifie par la même occasion que fscanf a bien lu 9 valeurs
       if (year < 2025 && year > 2004) {
-        int indice = (int)year - 2005; //convertit l'année (2005...2024) en index de colonne (0...19)
+        int index = (int)year - 2005; //convertit l'année (2005...2024) en index de colonne (0...19)
         
-        if (collision_id < 150000 && seen[indice][collision_id] == 0) {  //vérifie que collison_id rentre dans la taille allouée (0...149999) et que cette collision n'a pas encore été comptabilisée pour cette année
-          seen[indice][collision_id] = 1; // On le coche comme vu
-          tab[0][indice]++;                  // On ajoute +1 accident
+        if (collision_id < 150000 && seen[index][collision_id] == 0) {  //vérifie que collison_id rentre dans la taille allouée (0...149999) et que cette collision n'a pas encore été comptabilisée pour cette année
+          seen[index][collision_id] = 1; // On le coche comme vu
+          tab[0][index]++;                  // On ajoute +1 accident
         }
       }
       
