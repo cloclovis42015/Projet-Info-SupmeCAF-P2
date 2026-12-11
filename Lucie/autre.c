@@ -26,8 +26,8 @@ int read_file(const char* name, int tab[5][20]) {
 
     fscanf(f, "%*[^\n]\n"); //On saute la première ligne du fichier qui ne nous est pas utile
 
-    int (*deja_vu)[150000] = calloc(20, sizeof(*deja_vu)); //alloue dynamiquement un tableau 2D de 20années x 150000 identifiants de collision
-    if (deja_vu == NULL) {             //sert de mémoire pour ne compter qu'une seule fois chaque collision_id par année
+    int (*seen)[150000] = calloc(20, sizeof(*seen)); //alloue dynamiquement un tableau 2D de 20années x 150000 identifiants de collision
+    if (seen == NULL) {             //sert de mémoire pour ne compter qu'une seule fois chaque collision_id par année
       printf("Erreur memoire\n");
       exit(1);
     }
@@ -36,8 +36,8 @@ int read_file(const char* name, int tab[5][20]) {
       if (year < 2025 && year > 2004) {
         int indice = (int)year - 2005; //convertit l'année (2005...2024) en index de colonne (0...19)
         
-        if (collision_id < 150000 && deja_vu[indice][collision_id] == 0) {  //vérifie que collison_id rentre dans la taille allouée (0...149999) et que cette collision n'a pas encore été comptabilisée pour cette année
-          deja_vu[indice][collision_id] = 1; // On le coche comme vu
+        if (collision_id < 150000 && seen[indice][collision_id] == 0) {  //vérifie que collison_id rentre dans la taille allouée (0...149999) et que cette collision n'a pas encore été comptabilisée pour cette année
+          seen[indice][collision_id] = 1; // On le coche comme vu
           tab[0][indice]++;                  // On ajoute +1 accident
         }
       }
@@ -61,7 +61,7 @@ int read_file(const char* name, int tab[5][20]) {
         exit(1);
     }
     fclose(f); //On ferme le fichier
-    free(deja_vu); //libère mémoire allouée par calloc() pour éviter les fuites de mémoire
+    free(seen); //libère mémoire allouée par calloc() pour éviter les fuites de mémoire
     return 0; //On retourne la racine de l'AVL
 }
 
