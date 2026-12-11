@@ -6,24 +6,24 @@
 #include "best_worst.h"
 
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[]) { // nbr arguments passés en ligne de commande et tableau des chaînes de caractères passées en argument
 
-    if (argc != 3) {
+    if (argc != 3) {  // argv[0] : nom de l'exécutable, argv[1] : mode exécution, argv[2]: chemin/nom du fichier de données à lire
         printf("Problème d'argumentation lors de l'exécution\n"); // vérifie si le nombre d'arguments passés en ligne de commande est incorrect 
         exit(1);
     }
 
     if (strcmp(argv[1], "YEAR_DATA") == 0) {  // vérifie si le premier argument correspond au mode "YEAR_DATA"
         int tab[5][20];
-        read_file(argv[2],tab);
+        read_file(argv[2],tab); //charge et agrège les données du fihier argv[2] dans tab
         int choice = -1;
-        while (choice != 0) {
+        while (choice != 0) {  //boucle interactive du menu tant que l'utilisateur ne demande pas à quitter 
             printf("\n--- MENU YEAR_DATA ---\n");
             printf(" Entrez une annee entre 2005 & 2024\n");
             printf(" Tapez -1 pour le bilan (meilleure/pire)\n");
             printf(" Tapez 0 pour quitter\n");
             printf("Votre choix : ");
-            scanf("%d",&choice);
+            scanf("%d",&choice); //lit un entier saisi par l'utilisateur et le stocke à l'adresse de choice
             if (choice == 0) {
                 break;
             }
@@ -37,16 +37,16 @@ int main(int argc, char *argv[]) {
                 scanf("%d",&choice);
                 if (choice >= 0 && choice <= 4) {
                     print_best_worst(tab,choice);
-                    choice = 1;
+                    choice = 1; //force choice à une valeur non-nulle pour ne pas quitter la boucle si l'utilisateur avait tapé 0
                 }
-                else {
+                else { //si le critère est hors [0...4], passe directemenet à l'itération suivante du while
                     continue;
                 }
             }
             else if (choice > 2024 || choice < 2005 ) {
                 printf("Erreur de saisie\n");
             }
-            else if (choice <= 2024 && choice >= 2005) {
+            else if (choice <= 2024 && choice >= 2005) { //si choice est une année valide, affiche les données de cette année
                 print_year(tab,choice);
             }
         }
