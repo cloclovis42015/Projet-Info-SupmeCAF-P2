@@ -30,6 +30,10 @@ int main(int argc,char* argv[]) {
                 printf("Saisie invalide, fin du programme\n");
                 break;
             }
+			if (year > 2024 || year < 2005) {
+				printf("Année Introuvable\n);
+				continue;
+			}
             printf("Entrer l'identifiant de l'accident rechercher :\n");
             int id;
             if (scanf("%d",&id) != 1) {
@@ -90,7 +94,7 @@ int main(int argc,char* argv[]) {
                 i = 0;
             }
         }
-        freeAge(age);  // A CREER
+        freeAge(age);
     }
 
     else if (strcmp(argv[1], "YEAR_DATA") == 0) {  // vérifie si le premier argument correspond au mode "YEAR_DATA"
