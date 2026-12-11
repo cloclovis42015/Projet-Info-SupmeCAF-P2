@@ -34,14 +34,12 @@ Age* read_file_AGE(const char* name) {
         }
         if (gender != 1 && gender != 2) { //Prise en compte d'un genre autre
             gender = 0;
-        
         }  
         user_type=(int)user_type;
-        
-        a= inserAge(a,age,user_type,gender); //On insère le chainon dans la liste
-        
-       
-
+        ut--;
+        if (ut >= 0) {
+            a= inserAge(a,age,user_type,gender); //On insère le chainon dans la liste
+        }
     }
 
     if (n != EOF) { //Vérifie que lorsque fscanf lit moins de 9 valeurs, on est bien à la fin du fichier sinon ERREUR
