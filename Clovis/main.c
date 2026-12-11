@@ -70,12 +70,17 @@ int main(int argc,char* argv[]) {
    			printf("\nAfficher les pourcentages de tous les types d'usagers et genres en fonction de l'age: taper 0");
     		printf("\nAfficher seulement les types d'usagers: taper 1 ");
     		printf("\nAfficher seulement les genres: taper 2");
-    		printf("\n Afficher un filtre: taper 3"); 
-    		printf("\nSortir du programme : taper n'importe quel caractère");
+    		printf("\nAfficher un filtre: taper 3"); 
+    		printf("\nSortir du programme : taper n'importe quel caractère : ");
 			scanf("%d", &answer);
 			if(answer==3){
 				printf("Quel filtre voulez vous? \nHommes: 31 \nFemmes: 32 \nAutres: 33 \nConducteurs: 34 \nPassagers: 35 \nPiétons: 36\n");
 				scanf("%d", &answer);
+			}
+			if(answer!=0 || answer!=1 || answer!=2 || answer!=30 || answer!=31 || answer!=32 || answer!=33 || answer!=34 || answer!=35 || answer!=36){
+				i=0;
+				freeAge(age);  //vide la liste
+				exit(1);
 			}
 			makePercent(age,answer);
 
