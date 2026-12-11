@@ -90,6 +90,7 @@ int main(int argc,char* argv[]) {
 
     else if (strcmp(argv[1], "YEAR_DATA") == 0) {  // vérifie si le premier argument correspond au mode "YEAR_DATA"
         int tab[5][20];
+		int c = 0;
         read_file_YEAR(argv[2],tab); //charge et agrège les données du fihier argv[2] dans tab
         int choice = -1;
         while (choice != 0) {  //boucle interactive du menu tant que l'utilisateur ne demande pas à quitter 
@@ -97,8 +98,10 @@ int main(int argc,char* argv[]) {
             printf(" Entrez une annee entre 2005 & 2024\n");
             printf(" Tapez -1 pour le bilan (meilleure/pire)\n");
             printf(" Tapez 0 pour quitter\n");
-            printf("Votre choix : ");
-            scanf("%d",&choice); //lit un entier saisi par l'utilisateur et le stocke à l'adresse de choice
+            printf(" Votre choix : ");
+            while (c = scanf("%d",&choice) == 0) {
+				
+			}//lit un entier saisi par l'utilisateur et le stocke à l'adresse de choice
             if (choice == 0) {
                 break;
             }
