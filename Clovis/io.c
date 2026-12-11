@@ -7,7 +7,7 @@
 Elle prend en paramètre le nom du fichier avec son extension et renvoie l'adresse de la racine de l'AVL tout juste créé
 S'il y a un problème de lecture fichier, le programme est stoppé*/
 
-AVLNode* read_file(const char* name) {
+AVLNode* read_file_AVL(const char* name) {
     FILE* f = fopen(name,"r"); //On ouvre le fichier en lecture
     if (f == NULL) { //Robustesse
         printf("Erreur lecture fichier\n");
