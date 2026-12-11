@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "avl.h"
 
-AVLNode* read_file(const char* name);
+AVLNode* read_file_AVL(const char* name);
 void print_accident(AVLNode* accident);
 
 #endif
