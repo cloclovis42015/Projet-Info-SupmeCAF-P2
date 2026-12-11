@@ -1,7 +1,7 @@
 #include <stdio.h>
 
-void print_best_worst(int tab[5][20],int choice) {
-    int max = 0;
+void print_best_worst(int tab[5][20],int choice) {  //recherche et affiche la meilleure et pire année sur la priode 2005-2024 dans le tab[5][20]
+    int max = 0;                                    //variables utilisées pour mémoriser la valeur maximale, minimale et leurs années associées
     int min = 0;
     int max_year = 0;
     int min_year = 0;
