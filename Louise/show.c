@@ -277,18 +277,9 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
       }      
 
 
-      else{     // cas
+      else{     // cas option inconnue
             printf("Option inconnue(%d)",option);
-		  	while(option!=0 || option!=1 || option!=2 || option!=30 || option!=31 || option!=32 || option!=33 || option!=34 || option!=35 || option!=36){
-				printf("Sélectionner le graphique que vous voulez voir:");
-				printf("\nAfficher les pourcentages de tous les types d'usagers et genres en fonction de l'age: taper 0");
-    			printf("\nAfficher seulement les types d'usagers: taper 1 ");
-    			printf("\nAfficher seulement les genres: taper 2");
-    			printf("\n Afficher un filtre: taper 3"); 
-    			printf("\nSortir du programme : taper n'importe quel caractère");
-				scanf("%d", &option);
-			}
-		  	makePercent(list,option);
+	
       }
       
 }
