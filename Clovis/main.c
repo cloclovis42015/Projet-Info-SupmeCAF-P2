@@ -148,7 +148,7 @@ int main(int argc,char* argv[]) {
             return 1;
         }
         else {
-            printf("%.2f %% des personnes décédées sur la route occupaient la place du passager\n",rate);
+            printf("%.2f %% des personnes décédées sur la route occupaient la place du passager.\n",rate);
         }
     }
 
