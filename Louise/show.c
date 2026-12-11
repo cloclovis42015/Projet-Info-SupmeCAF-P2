@@ -65,11 +65,10 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
                 }
                   
 
-                nr=(nr*100)/percent; //conversion du nm de victime non relevé en pourcent     
-                nr=(int)(nr);
-                h=(h*100)/percent;  //idem pour les hommes
+                nr=(nr*100)/percent; 
+                h=(h*100)/percent;  
                 h=(int)(h);
-                f=(f*100)/percent;  //idem pour les femmes
+                f=(f*100)/percent;  
                 f=(int)(f);
                 if (a != 255) {
                   show(a,nr,h,f,percent);
@@ -129,11 +128,11 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
                   	int pa=list->data[1][2];
                   	int pi=list->data[2][2];
 
-                    c=(c*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                    c=(c*100)/percent; 
                   	c=(int)(c);
-                    pa=(pa*100)/percent;  //idem pour les passagers
+                    pa=(pa*100)/percent;  
                     pa=(int)(pa);
-                    pi=(pi*100)/percent;  //idem pour les pietons
+                    pi=(pi*100)/percent;  
                     pi=(int)(pi);
                     if (a != 255) {
                   		show(a,c,pa,pi,percent);
@@ -160,11 +159,11 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
                   	int pa=list->data[1][0];
                   	int pi=list->data[2][0];
 
-                  	c=(c*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                  	c=(c*100)/percent; 
                   	c=(int)(c);
-                  	pa=(pa*100)/percent;  //idem pour les passagers
+                  	pa=(pa*100)/percent;  
                   	pa=(int)(pa);
-                  	pi=(pi*100)/percent;  //idem pour les pietons
+                  	pi=(pi*100)/percent;  
                   	pi=(int)(pi);
                   	if (a != 255) {
                     	show(a,c,pa,pi,percent);
@@ -193,11 +192,11 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
                   	int h=list->data[0][1];
                     int f=list->data[0][2];
 
-                    nr=(nr*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                    nr=(nr*100)/percent;     
                     nr=(int)(nr);
-                    h=(h*100)/percent;  //idem pour les passagers
+                    h=(h*100)/percent;  
                     h=(int)(h);
-                    f=(f*100)/percent;  //idem pour les pietons
+                    f=(f*100)/percent;  
                     f=(int)(f);
                     if (a != 255) {
                   		show(a,nr,h,f,percent);
@@ -226,11 +225,11 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
                   	int h=list->data[1][1];
                   	int f=list->data[1][2];
 
-            		nr=(nr*100)/percent; //conversion du nm de victime conducteur en pourcent     
+            		nr=(nr*100)/percent; 
                   	nr=(int)(nr);
-                  	h=(h*100)/percent;  //idem pour les passagers
+                  	h=(h*100)/percent;  
                   	h=(int)(h);
-                  	f=(f*100)/percent;  //idem pour les pietons
+                  	f=(f*100)/percent;  
                   	f=(int)(f);
                   	if (a != 255) {
                       show(a,nr,h,f,percent);
@@ -260,11 +259,11 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
                   	int h=list->data[2][1];
                   	int f=list->data[2][2];
 
-                 	nr=(nr*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                 	nr=(nr*100)/percent;      
                   	nr=(int)(nr);
-                  	h=(h*100)/percent;  //idem pour les passagers
+                  	h=(h*100)/percent;  
                   	h=(int)(h);
-                  	f=(f*100)/percent;  //idem pour les pietons
+                  	f=(f*100)/percent;  
                   	f=(int)(f);
                   	if (a != 255) {
                       show(a,nr,h,f,percent);
@@ -278,8 +277,18 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
       }      
 
 
-      else{
+      else{     // cas
             printf("Option inconnue(%d)",option);
+		  	while(option!=0 || option!=1 || option!=2 || option!=30 || option!=31 || option!=32 || option!=33 || option!=34 || option!=35 || option!=36){
+				printf("Sélectionner le graphique que vous voulez voir:");
+				printf("\nAfficher les pourcentages de tous les types d'usagers et genres en fonction de l'age: taper 0");
+    			printf("\nAfficher seulement les types d'usagers: taper 1 ");
+    			printf("\nAfficher seulement les genres: taper 2");
+    			printf("\n Afficher un filtre: taper 3"); 
+    			printf("\nSortir du programme : taper n'importe quel caractère");
+				scanf("%d", &option);
+			}
+		  	makePercent(list,option);
       }
       
 }
