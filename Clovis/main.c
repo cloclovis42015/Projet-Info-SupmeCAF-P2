@@ -5,6 +5,9 @@
 #include "age_data.h"
 #include "read.h"
 #include "show.h"
+#include "read_file_YEAR.h"
+#include "print_year.h"
+#include "best_worst.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
