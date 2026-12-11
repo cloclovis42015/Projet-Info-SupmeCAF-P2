@@ -11,6 +11,7 @@ void show(int a,int val1,int val2,int val3,int nb_vic){      // Affichage du tab
 void makePercent(Age* list,int option){ // création des valeurs pourcentages à insérer dans le tableau
 	if(option==0){// cas "tout" donc appel le cas que user_type et cas que gender
       	makePercent(list,1);
+		printf("\n\n");
       	makePercent(list,2);
       } 
 
