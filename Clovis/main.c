@@ -17,7 +17,7 @@ int main(int argc,char* argv[]) {
 
     if (strcmp(argv[1],"CRASH_DATA") == 0) {
         AVLNode* root = NULL;
-        root = read_file(argv[2]);
+        root = read_file_AVL(argv[2]);
 
         int a = 1;
         while (a == 1) {
