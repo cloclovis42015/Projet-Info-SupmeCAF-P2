@@ -54,12 +54,12 @@ void print_best_worst(int tab[5][20],int choice) {  //recherche et affiche la me
                 max_year = 2005+i;
             }
             if (tab[2][i] < min) {
-                min = tab[1][i];
+                min = tab[2][i];
                 min_year = 2005+i;
             }
         }
-        printf("La meilleure année est l'année %d avec %d tués !\n",max_year,max);
-        printf("La pire année est l'année %d avec %d tués !\n",min_year,min);
+        printf("La meilleure année est l'année %d avec %d tués !\n",min_year,min);
+        printf("La pire année est l'année %d avec %d tués !\n",max_year,max);
     }
 
     else if (choice == 3) { //personnes gravement blessées
