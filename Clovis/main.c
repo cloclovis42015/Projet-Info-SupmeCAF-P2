@@ -83,6 +83,7 @@ int main(int argc,char* argv[]) {
 			}
 			if((answer!=0) && (answer!=1) && (answer!=2) && (answer!=30) && (answer!=31) && (answer!=32) && (answer!=33) && (answer!=34) && (answer!=35) && (answer!=36)){
 				i=0;
+                printf("Erreur de saisie, arrêt du programme\n");
 				freeAge(age);  //vide la liste
 				exit(1);
 			}
