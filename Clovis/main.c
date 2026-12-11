@@ -99,9 +99,9 @@ int main(int argc,char* argv[]) {
             printf(" Tapez -1 pour le bilan (meilleure/pire)\n");
             printf(" Tapez 0 pour quitter\n");
             printf(" Votre choix : ");
-            while ((c = scanf("%d",&choice)) == 0) {
-				
-			}//lit un entier saisi par l'utilisateur et le stocke à l'adresse de choice
+            while ((c  == 0) {
+				c = scanf("%d",&choice);
+			}
             if (choice == 0) {
                 break;
             }
