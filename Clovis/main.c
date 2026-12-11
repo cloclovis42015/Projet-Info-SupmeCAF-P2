@@ -99,9 +99,13 @@ int main(int argc,char* argv[]) {
             printf(" Tapez -1 pour le bilan (meilleure/pire)\n");
             printf(" Tapez 0 pour quitter\n");
             printf(" Votre choix : ");
-            while (c  == 0) {
-				c = scanf("%d",&choice);
-			}
+            if (scanf("%d", &choice) != 1) {
+        		int ch;
+        		while ((ch = getchar()) != '\n' && ch != EOF) {} // vide le buffer si "abc"
+        		printf("Erreur : entrez un nombre.\n");
+        		choice = -1; // garde la boucle active
+        		continue;
+    		}
             if (choice == 0) {
                 break;
             }
