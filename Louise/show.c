@@ -13,7 +13,7 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
       	makePercent(list,1);
 		printf("\n\n");
       	makePercent(list,2);
-      } 
+    } 
 
 	else if(option==1){ // cas que ut
     	printf("AGE  |CONDUCTEUR|PASSAGERS |PIETONS   |          |NB VICTIMES\n");
