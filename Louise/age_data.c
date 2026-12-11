@@ -11,7 +11,7 @@ Age* makeAge(int age,int ut,int g){      //creation d'un chainon age
 		printf("erreur de segmentation lors de la création du chainon age\n");
 	    exit (1);
 	}
-	int** val= NULL;     //alloction du tableau de la structure d'un chainon
+	int** val= NULL;     //allocation du tableau de la structure d'un chainon
 	val=calloc(3,sizeof(int*));
 	if(val==NULL){
 	  printf("erreur de segmentation lors de la création des data de la struct\n");
