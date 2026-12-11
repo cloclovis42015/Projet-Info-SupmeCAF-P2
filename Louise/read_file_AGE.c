@@ -35,10 +35,11 @@ Age* read_file_AGE(const char* name) {
         if (gender != 1 && gender != 2) { //Prise en compte d'un genre autre
             gender = 0;
         }  
-        user_type=(int)user_type;
+        int ut;
+        ut = (int)user_type;
         ut--;
         if (ut >= 0) {
-            a= inserAge(a,age,user_type,gender); //On insère le chainon dans la liste
+            a= inserAge(a,age,ut,gender); //On insère le chainon dans la liste
         }
     }
 
