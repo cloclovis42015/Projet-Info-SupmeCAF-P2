@@ -81,7 +81,7 @@ int main(int argc,char* argv[]) {
 				printf("Quel filtre voulez vous? \nHommes: 31 \nFemmes: 32 \nAutres: 33 \nConducteurs: 34 \nPassagers: 35 \nPiétons: 36\n");
 				scanf("%d", &answer);
 			}
-			if(answer!=0 || answer!=1 || answer!=2 || answer!=30 || answer!=31 || answer!=32 || answer!=33 || answer!=34 || answer!=35 || answer!=36){
+			if((answer!=0) && (answer!=1) && (answer!=2) && (answer!=30) && (answer!=31) && (answer!=32) && (answer!=33) && (answer!=34) && (answer!=35) && (answer!=36)){
 				i=0;
 				freeAge(age);  //vide la liste
 				exit(1);
