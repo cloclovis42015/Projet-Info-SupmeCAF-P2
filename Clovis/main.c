@@ -62,7 +62,7 @@ int main(int argc,char* argv[]) {
     else if (strcmp(argv[1],"AGE_DATA") == 0) {
 		Age* age=NULL;
 		int answer;
-		age=read_file(argv[2]);
+		age=read_file_AGE(argv[2]);
 		
 		int i=1;
 		while(i==1){
