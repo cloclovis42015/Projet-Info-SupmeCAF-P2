@@ -97,43 +97,43 @@ int main(int argc,char* argv[]) {
         freeAge(age);
     }
 
-    else if (strcmp(argv[1], "YEAR_DATA") == 0) {  // vérifie si le premier argument correspond au mode "YEAR_DATA"
-        int tab[5][20];
-        read_file_YEAR(argv[2],tab); //charge et agrège les données du fihier argv[2] dans tab
-        int choice = -1;
+    else if (strcmp(argv[1], "YEAR_DATA") == 0) {  // vérifie si le 1er argument correspond au mode "YEAR_DATA"
+        int tab[5][20]; //tableau 2D : 5 catégories sur 20 années
+        read_file_YEAR(argv[2],tab); //lit le fichier passé en 2e argument et remplit le tableau tab
+        int choice = -1; // variable stockant le choix de l'utilisateur (-1 par défaut pour entrer dans la boucle)
         while (choice != 0) {  //boucle interactive du menu tant que l'utilisateur ne demande pas à quitter 
             printf("\n--- MENU YEAR_DATA ---\n");
             printf(" Entrez une annee entre 2005 & 2024\n");
             printf(" Tapez -1 pour le bilan (meilleure/pire)\n");
             printf(" Tapez 0 pour quitter\n");
             printf(" Votre choix : ");
-            if (scanf("%d", &choice) != 1) {
+            if (scanf("%d", &choice) != 1) { //vérifie que la saisie est bien un entier valide
         		int ch;
         		while ((ch = getchar()) != '\n' && ch != EOF) {} // vide le buffer si "abc"
         		printf("Erreur : entrez un nombre.\n");
         		choice = -1; // garde la boucle active
-        		continue;
+        		continue; //passe directement à l'itération suivante du while
     		}
             if (choice == 0) {
-                break;
+                break; //quitte la boucle et termine le mode YEAR_DATA
             }
-            else if (choice == -1) {
+            else if (choice == -1) { //affiche la meilleure et pire année pour ce critère
                 printf("Taper 0 pour la meilleure et pire année en terme de nombre d'accident\n");
                 printf("Taper 1 pour la meilleure et pire année en terme de personne indemne\n");
                 printf("Taper 2 pour la meilleure et pire année en terme de personne tué\n");
                 printf("Taper 3 pour la meilleure et pire année en terme de personne gravement blessé\n");
                 printf("Taper 4 pour la meilleure et pire année en terme de personne légèrement blessé\n");
                 printf("Votre choix : ");
-                scanf("%d",&choice);
+                scanf("%d",&choice); //lit le critère choisi
                 if (choice >= 0 && choice <= 4) {
                     print_best_worst(tab,choice);
                     choice = 1; //force choice à une valeur non-nulle pour ne pas quitter la boucle si l'utilisateur avait tapé 0
                 }
                 else { //si le critère est hors [0...4], passe directemenet à l'itération suivante du while
-                    continue;
+                    continue; //critère invalide : revient au début de la boucle principale
                 }
             }
-            else if (choice > 2024 || choice < 2005 ) {
+            else if (choice > 2024 || choice < 2005 ) { //année hors de l'intervalle
                 printf("Erreur de saisie\n");
             }
             else if (choice <= 2024 && choice >= 2005) { //si choice est une année valide, affiche les données de cette année
