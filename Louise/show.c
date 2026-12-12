@@ -32,17 +32,18 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
 					show(a,0,0,0,0);
                 }
                   
-
-                c=(c*100)/percent; //conversion du nm de victime conducteur en pourcent     
-                c=(int)c;
-                pa=(pa*100)/percent;  //idem pour les passagers
-                pa=(int)pa;
-                pi=(pi*100)/percent;  //idem pour les pietons
-                pi=(int)pi;
-                if (a != 255) { // on n'affiche pas les ages "erreurs"
-                	show(a,c,pa,pi,percent);
-                }
-			
+				else{
+					
+                	c=(c*100)/percent; //conversion du nm de victime conducteur en pourcent     
+                	c=(int)c;
+                	pa=(pa*100)/percent;  //idem pour les passagers
+                	pa=(int)pa;
+                	pi=(pi*100)/percent;  //idem pour les pietons
+                	pi=(int)pi;
+                	if (a != 255) { // on n'affiche pas les ages "erreurs"
+                		show(a,c,pa,pi,percent);
+                	}
+				}
                 list=list->next;
 			}     
       }
@@ -65,16 +66,16 @@ void makePercent(Age* list,int option){ // création des valeurs pourcentages à
                     show(a,0,0,0,0);
                 }
                   
-
-                nr=(nr*100)/percent; 
-                h=(h*100)/percent;  
-                h=(int)(h);
-                f=(f*100)/percent;  
-                f=(int)(f);
-                if (a != 255) {
-                  show(a,nr,h,f,percent);
-                }
-                  
+				else{
+                	nr=(nr*100)/percent; 
+                	h=(h*100)/percent;  
+                	h=(int)(h);
+                	f=(f*100)/percent;  
+                	f=(int)(f);
+                	if (a != 255) {
+                  		show(a,nr,h,f,percent);
+                	}
+				}  
                 list=list->next;
             }
         }
