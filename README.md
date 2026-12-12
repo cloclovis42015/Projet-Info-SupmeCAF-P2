@@ -107,7 +107,7 @@ Entrez l'identifiant de l'accident recherché :
 Le programme affiche les véhicules, leur type de trajet et leurs victimes (âge, genre, gravité).
 Taper `1` pour une nouvelle recherche, autre chose pour quitter.
 Si aucun accident ne correspond à la recherche, le programme l'indique.
-Si une année ou un identifiant d'accident erroné est entré, le programme l'indique et redemande une valeur ou s'arrête.
+Si une année ou un identifiant erroné est entré, le programme l'indique et s'arrête.
 
 ### PLACE_DU_MORT
 
