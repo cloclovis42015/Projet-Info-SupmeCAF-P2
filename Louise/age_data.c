@@ -82,11 +82,25 @@ Age* inserAge(Age* a,int age,int ut,int g){     // insertion d'un chainon  en tr
 }
 
 
+void freeData(int** data) {
+    if (data == NULL) {
+        return;
+    }
+    for (int i = 0; i < 3; i++) {
+        free(data[i]);
+    }
+    free(data);
+}
+
+
+
+
 
 void freeAge(Age* a){
   Age* curr= a;
     while(curr!= NULL) { //On parcourt la liste de victimes et tant qu'elle n'est pas nulle, on libère un par un les victimes
         a = a->next;
+		freeData(curr->data);
         free(curr);
         curr = a;
     }
