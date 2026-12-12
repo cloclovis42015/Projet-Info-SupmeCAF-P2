@@ -107,6 +107,15 @@ Affichage d'un tableau répertoriant le pourcentages d'hommes, de femmes, de con
     
 Vous pouvez afficher autant de tableaux que voulu. 
 
+** Format d'affichage **
+**`Tableau des pourcentage par genre`**
+Age | Genre non relevé | Hommes | Femmes
+
+**`Tableau des pourcentages par type d'usager`**
+Age | Conducteurs | Passagers | Piétons
+
+Si on veut afficher un tableau filtré, pour un filtrage par genre : le tableau sera du format types d'usager et si on veut un filtrage par type d'usager, il sera affiché sous forme de tableau des genres.
+
 ### CRASH_DATA
 
 Recherche d'un accident par son **année** et son **collision_id**. Les accidents sont stockés dans un **AVL** dont la clé combine l'année et l'identifiant (ex. `200500000001`).
