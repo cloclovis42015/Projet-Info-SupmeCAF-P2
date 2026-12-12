@@ -109,11 +109,11 @@ Vous pouvez afficher autant de tableaux que voulu.
 
 **Format d'affichage du tableau par genre :**
 ```
- Age | Genre non relevé | Hommes | Femmes
+ Age | Genre non relevé | Hommes | Femmes |    | Nombre de victime
 ```
 **Format d'affichage du tableau par type d'usager :**
 ```
- Age | Conducteurs | Passagers | Piétons
+ Age | Conducteurs | Passagers | Piétons |      | Nombre de victime
 ``` 
 Si on veut afficher un tableau filtré, pour un filtrage par genre : le tableau sera du format types d'usager et si on veut un filtrage par type d'usager, il sera affiché sous forme de tableau des genres.
 
