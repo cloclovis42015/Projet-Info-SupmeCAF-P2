@@ -89,25 +89,25 @@ Pyramide des âges (pourcentages par âge) des personnes impliquées dans des ac
 Recherche d'un accident par son **année** et son **collision_id**. Les accidents sont stockés dans un **AVL** dont la clé combine l'année et l'identifiant (ex. `200500000001`).
 
 ```
-./crashTech YEAR_DATA data.csv
+./crashTech CRASH_DATA data.csv
 ```
 
 **Menu interactif :**
 
 ```
-Entrer l'année de l'accident rechercher :
+Entrer l'année de l'accident recherché :
 ```
 - **Entrer une année [2005 - 2024]**
 
 ```
-Entrer l'identifiant de l'accident rechercher :
+Entrer l'identifiant de l'accident recherché :
 ```
 - **Entrer l'identifiant de l'accident [0 - 99999999]**
 
 Le programme affiche les véhicules, leur type de trajet et leurs victimes (âge, genre, gravité).
 Taper `1` pour une nouvelle recherche, autre chose pour quitter.
 Si aucun accident ne correspond à la recherche, le programme l'indique.
-Si une année ou un identifiant d'accident erroné est entrer, le programme l'indique et redemande une valeur ou s'arrête.
+Si une année ou un identifiant d'accident erroné est entré, le programme l'indique et redemande une valeur ou s'arrête.
 
 ### PLACE_DU_MORT
 
@@ -122,4 +122,4 @@ Fournit le pourcentage de personnes décédées assises à la place du passager 
 
 
 ## Auteurs
-FRANKAERT--BOCCARDO Clovis, DUBREUCQ Lucie, REICHSTADT Louise. Pré-ing 2 Supméca Groupe F (SupmeCAF)
+FRANKAERT--BOCCARDO Clovis, DUBREUCQ Lucie, REICHSTADT Louise. Pré-ING 2 Supméca Groupe F (SupmeCAF)
