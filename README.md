@@ -45,7 +45,7 @@ year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpo
 ```
  
 En cas d'argument manquant, de mode inconnu ou de fichier invalide, le programme affiche un message d'erreur et s'arrête.
-## Utilisation des modes
+## Modes
 
 ### Mode `YEAR_DATA`
 
@@ -109,40 +109,4 @@ Le programme affiche les véhicules, leur type de trajet et leurs victimes (âge
 Si aucun accident ne correspond à la recherche, le programme l'indique.
 Si une année ou un identifiant d'accident erroné est entrer, le programme l'indique et redemande une valeur ou s'arrête.
 
-## Structure du projet
-
-```
-.
-├── Makefile
-├── README.md
-├── rapport.pdf
-├── main.c                 # Point d'entrée, analyse des arguments, menus
-├── read_file_YEAR.c/.h    # Lecture du CSV et remplissage du tableau (YEAR_DATA)
-├── print_year.c/.h        # Affichage des statistiques d'une année
-├── best_worst.c/.h        # Recherche et affichage de la meilleure / pire année
-└── ...                    # Modules AGE_DATA (liste chaînée) et CRASH_DATA (AVL)
-```
-
-> `À adapter selon les fichiers réels du dépôt.`
-
-## Gestion des erreurs
-
-Le programme s'arrête avec un message explicite en cas de :
-
-- nombre d'arguments incorrect ou mode inconnu ;
-- fichier introuvable ou illisible ;
-- ligne mal formatée dans le fichier de données ;
-- échec d'allocation mémoire.
-
 Toute la mémoire allouée dynamiquement est libérée avant la fin normale du programme.
-
-## Bonus
-
-- **YEAR_DATA** : consultation de la meilleure et de la pire année pour chaque critère (accidents, indemnes, tués, blessés graves, blessés légers).
-- `À compléter : tranches d'âge, mode PLACE_DU_MORT, autres modes…`
-
-## Limitations connues
-
-- `À compléter : par exemple, taille maximale supportée pour collision_id dans YEAR_DATA, comportement sur des fichiers hors 2005-2024, etc.`
-
-Voir le rapport PDF (`rapport.pdf`) pour la répartition du travail, le planning et le détail des limitations.
