@@ -104,11 +104,20 @@ Entrer l'identifiant de l'accident rechercher :
 ```
 - **Entrer l'identifiant de l'accident [0 - 99999999]**
 
-Le programme affiche les véhicules, leur type de trajet et leurs victimes (âge, genre, gravité). Taper `1` pour une nouvelle recherche, autre chose pour quitter.
+Le programme affiche les véhicules, leur type de trajet et leurs victimes (âge, genre, gravité).
+Taper `1` pour une nouvelle recherche, autre chose pour quitter.
 Si aucun accident ne correspond à la recherche, le programme l'indique.
 Si une année ou un identifiant d'accident erroné est entrer, le programme l'indique et redemande une valeur ou s'arrête.
+
+### PLACE_DU_MORT
+
+Fournit le pourcentage de personnes décédées assises à la place du passager avant.
+
+```
+./crashTech PLACE_DU_MORT data.csv
+```
 
 Toute la mémoire allouée dynamiquement est libérée avant la fin normale du programme.
 
 ## Auteurs
-FRANKAERT--BOCCARDO Clovis, DUBREUCQ Lucie, REICHSTADT Louise
+FRANKAERT--BOCCARDO Clovis, DUBREUCQ Lucie, REICHSTADT Louise. Pré-ing 2 Supméca Groupe F (SupmeCAF)
