@@ -117,7 +117,9 @@ Fournit le pourcentage de personnes décédées assises à la place du passager 
 ./crashTech PLACE_DU_MORT data.csv
 ```
 
-Toute la mémoire allouée dynamiquement est libérée avant la fin normale du programme.
+
+**Toute la mémoire allouée dynamiquement est libérée avant la fin normale du programme.**
+
 
 ## Auteurs
 FRANKAERT--BOCCARDO Clovis, DUBREUCQ Lucie, REICHSTADT Louise. Pré-ing 2 Supméca Groupe F (SupmeCAF)
