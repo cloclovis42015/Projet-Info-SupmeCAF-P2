@@ -79,10 +79,33 @@ Vous pouvez consulter autant d'années que vous le souhaitez. Une saisie invalid
 
 ### AGE_DATA
 
-Pyramide des âges (pourcentages par âge) des personnes impliquées dans des accidents. Les données sont stockées dans une **liste chaînée** dont chaque maillon représente un âge (l'âge est calculé à partir de `year - birth_year`).
+Affichage d'un tableau répertoriant le pourcentages d'hommes, de femmes, de conducteurs, de passagers, de piétons et de "genre non relevé" par age des personnes impliquées dans des accidents. Les données sont stockées dans une **liste chaînée** dont chaque maillon représente un âge (l'âge est calculé à partir de `year - birth_year`).
 
 
-> `À compléter : détailler le menu exact, le format d'affichage de la pyramide`
+**Menu d'affichage des graphiques :**
+
+```
+ Quel(s) graphique(s) voulez vous?
+ Afficher les pourcentages de tous les types d'usagers et genres en fonction de l'age: taper 0
+ Afficher seulement les types d'usagers: taper 1
+ Afficher seulement les genres: taper 2
+ Afficher un filtre: taper 3
+ Sortir du programme : taper n'importe quel caractère : 
+```
+
+- **`0`** : affiche les tableaux de pourcentage par ages des type d'usagers et des genres
+- **`1`**: affiche le tableau des types d'usagers
+- **`2`**: affiche le tableau des genres
+- **`3`** : demande le choix d'un filtre pour afficher le tableau correspondant :
+  - `30` : tableau des hommes
+  - `31` : tableau des femmes
+  - `32` : tableau des genres non relevé
+  - `33` : tableau des conducteurs
+  - `34` : tableau des passagers
+  - `35` : tableau des piétons
+  - `caractère`: sortie du programme
+    
+Vous pouvez afficher autant de tableaux que voulu. 
 
 ### CRASH_DATA
 
