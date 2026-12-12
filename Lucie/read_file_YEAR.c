@@ -8,7 +8,7 @@ int read_file_YEAR(const char* name, int tab[5][20]) {
         printf("Erreur lecture fichier\n");
         exit(1);
     } 
-    for (int i=0;i<5;i++) {  //initialise tou le tableau tab ( 5 lignes x 20 colonnes) à 0 
+    for (int i=0;i<5;i++) {  //initialise tout le tableau tab ( 5 lignes x 20 colonnes) à 0 
       for (int j=0;j<20;j++) {
         tab[i][j] = 0;
       }
@@ -26,7 +26,7 @@ int read_file_YEAR(const char* name, int tab[5][20]) {
 
     fscanf(f, "%*[^\n]\n"); //On saute la première ligne du fichier qui ne nous est pas utile
 
-    int (*seen)[150000] = calloc(20, sizeof(*seen)); //alloue dynamiquement un tableau 2D de 20années x 150000 identifiants de collision
+    unsigned char (*seen)[500000] = calloc(20, sizeof(*seen)); //alloue dynamiquement un tableau 2D de 20années x 500000 identifiants de collision
     if (seen == NULL) {             //sert de mémoire pour ne compter qu'une seule fois chaque collision_id par année
       printf("Erreur memoire\n");
       exit(1);
@@ -36,9 +36,13 @@ int read_file_YEAR(const char* name, int tab[5][20]) {
       if (year < 2025 && year > 2004) {
         int index = (int)year - 2005; //convertit l'année (2005...2024) en index de colonne (0...19)
         
-        if (collision_id < 150000 && seen[index][collision_id] == 0) {  //vérifie que collison_id rentre dans la taille allouée (0...149999) et que cette collision n'a pas encore été comptabilisée pour cette année
+        if (collision_id < 500000 && seen[index][collision_id] == 0) {  //vérifie que collision_id rentre dans la taille allouée (0...499999) et que cette collision n'a pas encore été comptabilisée pour cette année
           seen[index][collision_id] = 1; // On le coche comme vu
           tab[0][index]++;                  // On ajoute +1 accident
+        }
+        else if (collision_id >= 500000) {
+          printf("Le collision_id dépasse 500000, fin du programme\n");
+		  exit(1);
         }
       }
       
