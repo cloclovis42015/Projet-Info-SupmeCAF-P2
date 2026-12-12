@@ -78,7 +78,7 @@ int main(int argc,char* argv[]) {
     		printf("\nSortir du programme : taper n'importe quel caractère : ");
 			scanf("%d", &answer);
 			if(answer==3){
-				printf("Quel filtre voulez vous? \nHommes: 31 \nFemmes: 32 \nAutres: 33 \nConducteurs: 34 \nPassagers: 35 \nPiétons: 36\n");
+				printf("Quel filtre voulez vous? \nHommes: 30 \nFemmes: 31 \nAutres: 32 \nConducteurs: 33 \nPassagers: 34 \nPiétons: 35\n");
 				scanf("%d", &answer);
 			}
 			if((answer!=0) && (answer!=1) && (answer!=2) && (answer!=30) && (answer!=31) && (answer!=32) && (answer!=33) && (answer!=34) && (answer!=35) && (answer!=36)){
