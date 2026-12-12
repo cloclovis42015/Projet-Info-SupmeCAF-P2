@@ -118,7 +118,7 @@ Fournit le pourcentage de personnes décédées assises à la place du passager 
 ```
 
 
-**Toute la mémoire allouée dynamiquement est libérée avant la fin normale du programme.**
+## Toute la mémoire allouée dynamiquement est libérée avant la fin normale du programme pour n'importe quel mode.**
 
 
 ## Auteurs
