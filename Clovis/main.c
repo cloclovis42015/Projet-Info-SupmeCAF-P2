@@ -24,7 +24,7 @@ int main(int argc,char* argv[]) {
 
         int a = 1;
         while (a == 1) {
-            printf("Entrer l'année de l'accident rechercher :\n");
+            printf("Entrez l'année de l'accident rechercher :\n");
             int year;
             if (scanf("%d",&year) != 1) {
                 printf("Saisie invalide, fin du programme\n");
@@ -34,7 +34,7 @@ int main(int argc,char* argv[]) {
 				printf("Année Introuvable\n");
 				continue;
 			}
-            printf("Entrer l'identifiant de l'accident rechercher :\n");
+            printf("Entrez l'identifiant de l'accident rechercher :\n");
             int id;
             if (scanf("%d",&id) != 1) {
                 printf("Saisie invalide, fin du programme\n");
