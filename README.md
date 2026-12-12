@@ -82,7 +82,7 @@ Vous pouvez consulter autant d'années que vous le souhaitez. Une saisie invalid
 Pyramide des âges (pourcentages par âge) des personnes impliquées dans des accidents. Les données sont stockées dans une **liste chaînée** dont chaque maillon représente un âge (l'âge est calculé à partir de `year - birth_year`).
 
 
-> `À compléter : détailler le menu exact, le format d'affichage de la pyramide et les éventuelles tranches d'âge si le bonus est implémenté.`
+> `À compléter : détailler le menu exact, le format d'affichage de la pyramide`
 
 ### CRASH_DATA
 
