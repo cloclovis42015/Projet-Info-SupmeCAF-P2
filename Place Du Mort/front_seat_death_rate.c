@@ -43,7 +43,7 @@ float front_seat_death_rate(const char* name) {
     fclose(f); //On ferme le fichier
     
     if (total_deaths == 0) { //On évite la division par 0
-        printf("Personne n'est mort\n");
+        printf("Aucun mort hors piéton n'est présent dans le fichier\n");
         return -1;
     }
 
