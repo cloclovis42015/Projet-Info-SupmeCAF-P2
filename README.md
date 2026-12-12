@@ -98,7 +98,7 @@ Recherche d'un accident par son **année** et son **collision_id**. Les accident
 ```
 Entrer l'année de l'accident rechercher :
 ```
-- **Une année (2005 - 2024)**
+- **Entrer une année (2005 - 2024)**
 
 ```
 Entrer l'identifiant de l'accident rechercher :
