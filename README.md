@@ -107,12 +107,12 @@ Affichage d'un tableau répertoriant le pourcentages d'hommes, de femmes, de con
     
 Vous pouvez afficher autant de tableaux que voulu. 
 
-**Format d'affichage :**
+**Format d'affichage du tableau par genre :**
 ```
- Tableau des pourcentage par genre:
  Age | Genre non relevé | Hommes | Femmes
-
- Tableau des pourcentages par type d'usager:
+```
+**Format d'affichage du tableau par type d'usager :**
+```
  Age | Conducteurs | Passagers | Piétons
 ``` 
 Si on veut afficher un tableau filtré, pour un filtrage par genre : le tableau sera du format types d'usager et si on veut un filtrage par type d'usager, il sera affiché sous forme de tableau des genres.
