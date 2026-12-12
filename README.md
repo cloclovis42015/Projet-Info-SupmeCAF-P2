@@ -9,9 +9,9 @@ Analyse d'un fichier CSV d'accidents de la route (projet préING2, CY Tech, 2026
 2. [Compilation](#compilation)
 3. [Exécution](#exécution)
 4. [Modes](#modes)
-   - [CRASH_DATA](#crash_data)
    - [YEAR_DATA](#year_data)
    - [AGE_DATA](#age_data)
+   - [CRASH_DATA](#crash_data)
    - [PLACE_DU_MORT](#place_du_mort)
 5. [Auteurs](#auteurs)
 
