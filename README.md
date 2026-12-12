@@ -13,8 +13,7 @@ Analyse d'un fichier CSV d'accidents de la route (projet préING2, CY Tech, 2026
    - [YEAR_DATA](#year_data)
    - [AGE_DATA](#age_data)
    - [PLACE_DU_MORT](#place_du_mort)
-5. [Limites](#limites)
-6. [Auteurs](#auteurs)
+5. [Auteurs](#auteurs)
 
 ## Prérequis
  
@@ -47,7 +46,7 @@ year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpo
 En cas d'argument manquant, de mode inconnu ou de fichier invalide, le programme affiche un message d'erreur et s'arrête.
 ## Modes
 
-### Mode `YEAR_DATA`
+### YEAR_DATA
 
 Statistiques par année (tableau statique, de 2005 à 2024).
 
@@ -78,14 +77,14 @@ Vous pouvez consulter autant d'années que vous le souhaitez. Une saisie invalid
 
 > Pour le critère « indemnes », la meilleure année est celle qui en compte le plus ; pour tous les autres critères, la meilleure année est celle qui en compte le moins.
 
-### Mode `AGE_DATA`
+### AGE_DATA
 
 Pyramide des âges (pourcentages par âge) des personnes impliquées dans des accidents. Les données sont stockées dans une **liste chaînée** dont chaque maillon représente un âge (l'âge est calculé à partir de `year - birth_year`).
 
 
 > `À compléter : détailler le menu exact, le format d'affichage de la pyramide et les éventuelles tranches d'âge si le bonus est implémenté.`
 
-### Mode `CRASH_DATA`
+### CRASH_DATA
 
 Recherche d'un accident par son **année** et son **collision_id**. Les accidents sont stockés dans un **AVL** dont la clé combine l'année et l'identifiant (ex. `200500000001`).
 
@@ -110,3 +109,6 @@ Si aucun accident ne correspond à la recherche, le programme l'indique.
 Si une année ou un identifiant d'accident erroné est entrer, le programme l'indique et redemande une valeur ou s'arrête.
 
 Toute la mémoire allouée dynamiquement est libérée avant la fin normale du programme.
+
+## Auteurs
+FRANKAERT--BOCCARDO Clovis, DUBREUCQ Lucie, REICHSTADT Louise
