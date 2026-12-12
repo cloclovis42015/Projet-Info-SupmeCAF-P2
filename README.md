@@ -1,115 +1,59 @@
 # Projet-Info-SupmeCAF-P2
 # Crash Tech
-
-Projet de programmation C – PRE-ING2 (CY Tech) – 2026-2027
-
-Programme en ligne de commande permettant d'explorer les statistiques des accidents de la route survenus en France entre **2005 et 2024** (données de l'Observatoire National Interministériel de la Sécurité Routière).
-
-**Auteurs :** `NOM1 Prénom1`, `NOM2 Prénom2`, `NOM3 Prénom3` – Groupe de TD : `XX`
-
----
-
+ 
+Analyse d'un fichier CSV d'accidents de la route (projet préING2, CY Tech, 2026-2027).
+ 
 ## Sommaire
-
+ 
 1. [Prérequis](#prérequis)
 2. [Compilation](#compilation)
 3. [Exécution](#exécution)
-4. [Format du fichier de données](#format-du-fichier-de-données)
-5. [Utilisation des modes](#utilisation-des-modes)
-   - [YEAR_DATA](#mode-year_data)
-   - [AGE_DATA](#mode-age_data)
-   - [CRASH_DATA](#mode-crash_data)
-6. [Structure du projet](#structure-du-projet)
-7. [Gestion des erreurs](#gestion-des-erreurs)
-8. [Bonus](#bonus)
-9. [Limitations connues](#limitations-connues)
-
----
+4. [Modes](#modes)
+   - [CRASH_DATA](#crash_data)
+   - [YEAR_DATA](#year_data)
+   - [AGE_DATA](#age_data)
+   - [PLACE_DU_MORT](#place_du_mort)
+5. [Limites](#limites)
+6. [Auteurs](#auteurs)
 
 ## Prérequis
-
-- Un compilateur C (`gcc` recommandé, standard C99 ou supérieur)
+ 
+- Un système Linux (ou WSL sous Windows)
+- `gcc` (compilateur C)
 - `make`
-- Un système Linux / macOS (ou WSL sous Windows)
-- Le fichier de données `data.csv` (non fourni dans le dépôt en raison de sa taille)
+- Un fichier de données au format CSV (voir [Exécution](#exécution))
 
 ## Compilation
-
-Depuis la racine du projet :
-
-```bash
-make
+ 
 ```
-
-Cela génère l'exécutable `crashTech`.
-
-Pour supprimer les fichiers générés à la compilation (objets et exécutable) :
-
-```bash
-make clean
+make          # compile et crée l'exécutable crashTech
+make clean    # supprime l'exécutable et les fichiers .o
 ```
 
 ## Exécution
-
-Le programme attend **obligatoirement deux arguments** :
-
-```bash
-./crashTech <MODE> <fichier_de_données>
+ 
 ```
-
-| Argument | Description |
-|----------|-------------|
-| `MODE` | `YEAR_DATA`, `AGE_DATA` ou `CRASH_DATA` |
-| `fichier_de_données` | Chemin vers le fichier `.csv` |
-
-Exemples :
-
-```bash
-./crashTech YEAR_DATA data.csv
-./crashTech AGE_DATA data.csv
-./crashTech CRASH_DATA data.csv
+./crashTech <MODE> <fichier.csv>
 ```
-
-Si le nombre d'arguments est incorrect, si le mode est inconnu ou si le fichier est introuvable, le programme s'arrête avec un message d'erreur explicite.
-
-## Format du fichier de données
-
-Fichier `.csv` dont les colonnes sont séparées par des points-virgules (`;`). **Chaque ligne correspond à une victime** d'un accident. La première ligne (en-tête) est ignorée.
-
+ 
+Modes : `CRASH_DATA`, `YEAR_DATA`, `AGE_DATA`, `PLACE_DU_MORT`.
+ 
+Le fichier CSV doit avoir une ligne d'en-tête puis une ligne par victime, au format :
+ 
 ```
 year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpose
-2005;00000001;A01;1;1;4;1;1976;1
 ```
-
-| Colonne | Description | Valeurs |
-|---------|-------------|---------|
-| `year` | Année de l'accident | 2005 – 2024 |
-| `collision_id` | Identifiant de l'accident | numérique |
-| `vehicle_id` | Identifiant du véhicule | ex. `A01`, `B02` |
-| `location` | Emplacement dans le véhicule | 1 = conducteur, 2 = passager avant, 10 = piéton, autre |
-| `user_type` | Type d'usager | 1 = conducteur, 2 = passager, 3 = piéton |
-| `severity` | Gravité | 1 = indemne, 2 = tué, 3 = blessé grave, 4 = blessé léger |
-| `gender` | Genre | 1 = masculin, 2 = féminin, autre = non relevé |
-| `birth_year` | Année de naissance | numérique |
-| `purpose` | Type de trajet | -1/0 = non renseigné, 1 = domicile-travail, 2 = domicile-école, 3 = courses, 4 = déplacement professionnel, 5 = loisirs, 6+ = autres |
-
----
-
+ 
+En cas d'argument manquant, de mode inconnu ou de fichier invalide, le programme affiche un message d'erreur et s'arrête.
 ## Utilisation des modes
 
 ### Mode `YEAR_DATA`
 
-Statistiques d'accidents **par année**. Les données sont stockées dans un **tableau statique** `int tab[5][20]` (5 catégories × 20 années).
+Statistiques par année (tableau statique, de 2005 à 2024).
 
-| Ligne du tableau | Contenu |
-|------------------|---------|
-| 0 | Nombre d'accidents (chaque `collision_id` n'est compté qu'une fois par année) |
-| 1 | Nombre d'indemnes |
-| 2 | Nombre de tués |
-| 3 | Nombre de blessés graves |
-| 4 | Nombre de blessés légers |
-
-La colonne `i` correspond à l'année `2005 + i`.
+```
+./crashTech YEAR_DATA data.csv
+```
 
 **Menu interactif :**
 
@@ -138,11 +82,6 @@ Vous pouvez consulter autant d'années que vous le souhaitez. Une saisie invalid
 
 Pyramide des âges (pourcentages par âge) des personnes impliquées dans des accidents. Les données sont stockées dans une **liste chaînée** dont chaque maillon représente un âge (l'âge est calculé à partir de `year - birth_year`).
 
-L'utilisateur peut choisir, via un menu :
-
-- d'afficher la répartition **par type de personne** (piéton, passager, conducteur) ou **par genre** ;
-- d'ajouter des **filtres** (un seul type de victime et/ou un seul genre).
-  *Exemple : la répartition par âge des femmes qui étaient piétonnes.*
 
 > `À compléter : détailler le menu exact, le format d'affichage de la pyramide et les éventuelles tranches d'âge si le bonus est implémenté.`
 
