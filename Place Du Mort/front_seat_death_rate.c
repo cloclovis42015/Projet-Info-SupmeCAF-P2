@@ -31,7 +31,7 @@ float front_seat_death_rate(const char* name) {
         if (severity == 2 && location == 2) { //Si la personne est décédée lorsqu'elle occupait la place du passager
             front_seat_deaths++; //On ajoute 1 au nombre de morts sur la place passager
         }
-        if (severity == 2 && user_type != 3) { //Si la personne est décédée et qu'elle n'était pas piétonne
+        if (severity == 2 && user_type != 3) { //Si la personne est décédée et qu'elle n'était pas piéton
             total_deaths++; //Nombre de mort total + 1
         }
     }
