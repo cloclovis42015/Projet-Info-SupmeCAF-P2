@@ -36,7 +36,7 @@ make clean    # supprime l'exécutable et les fichiers .o
 ./crashTech <MODE> <fichier.csv>
 ```
  
-Modes : `CRASH_DATA`, `YEAR_DATA`, `AGE_DATA`, `PLACE_DU_MORT`.
+Modes : `YEAR_DATA`, `AGE_DATA`, `CRASH_DATA`, `PLACE_DU_MORT`.
  
 Le fichier CSV doit avoir une ligne d'en-tête puis une ligne par victime, au format :
  
@@ -89,24 +89,25 @@ Pyramide des âges (pourcentages par âge) des personnes impliquées dans des ac
 
 Recherche d'un accident par son **année** et son **collision_id**. Les accidents sont stockés dans un **AVL** dont la clé combine l'année et l'identifiant (ex. `200500000001`).
 
-Structure de données :
-
 ```
-AVL (accidents)
- └── liste chaînée des véhicules de l'accident (vehicle_id, purpose)
-      └── liste chaînée des victimes du véhicule (âge, genre, type, gravité)
+./crashTech YEAR_DATA data.csv
 ```
 
-Le programme demande l'année puis l'identifiant de l'accident et affiche :
+**Menu interactif :**
 
-- la liste des véhicules impliqués avec leur type de trajet ;
-- pour chaque véhicule, la liste des victimes (âge, genre, gravité).
+```
+Entrer l'année de l'accident rechercher :
+```
+- **Une année (2005 - 2024)**
 
+```
+Entrer l'identifiant de l'accident rechercher :
+```
+- **Entrer l'identifiant de l'accident (0 - 99999999)**
+
+Le programme affiche les véhicules, leur type de trajet et leurs victimes (âge, genre, gravité). Taper `1` pour une nouvelle recherche, autre chose pour quitter.
 Si aucun accident ne correspond à la recherche, le programme l'indique.
-
-> `À compléter : exemple de saisie et de sortie.`
-
----
+Si une année ou un identifiant d'accident erroné est entrer, le programme l'indique et redemande une valeur ou s'arrête.
 
 ## Structure du projet
 
