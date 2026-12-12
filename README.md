@@ -97,12 +97,12 @@ Recherche d'un accident par son **année** et son **collision_id**. Les accident
 ```
 Entrer l'année de l'accident rechercher :
 ```
-- **Entrer une année (2005 - 2024)**
+- **Entrer une année [2005 - 2024]**
 
 ```
 Entrer l'identifiant de l'accident rechercher :
 ```
-- **Entrer l'identifiant de l'accident (0 - 99999999)**
+- **Entrer l'identifiant de l'accident [0 - 99999999]**
 
 Le programme affiche les véhicules, leur type de trajet et leurs victimes (âge, genre, gravité). Taper `1` pour une nouvelle recherche, autre chose pour quitter.
 Si aucun accident ne correspond à la recherche, le programme l'indique.
