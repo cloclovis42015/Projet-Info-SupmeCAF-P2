@@ -107,7 +107,7 @@ Affichage d'un tableau répertoriant le pourcentages d'hommes, de femmes, de con
     
 Vous pouvez afficher autant de tableaux que voulu. 
 
-** Format d'affichage **
+**Format d'affichage :**
 ```
  Tableau des pourcentage par genre:
  Age | Genre non relevé | Hommes | Femmes
